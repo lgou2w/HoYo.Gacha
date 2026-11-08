@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { AccountBusiness } from '@/api/Account'
 import { AggregatedStats, BannerCategory, BannerStats, PityRarityStats, Rarity, UpRarityStats, UpWinRarityStats } from '@/routes/Gacha/api/stats'
-import { Aggregated, deriveGridItem } from '@/routes/Gacha/components/Clientarea/Overview/types'
+import { deriveGridItem } from '@/routes/Gacha/components/Clientarea/Overview/types'
+import { AggregatedCategory } from '@/routes/Gacha/components/types'
 import dayjs from '@/utilities/dayjs'
 
 // `deriveGridItem` only needs `.format('L')`, so use the real localized dayjs.
@@ -151,7 +152,7 @@ describe('deriveGridItem — aggregated', () => {
     const d = deriveGridItem(aggregatedFixture(), dayjsFactory)
     expect(d.isBanner).toBe(false)
     expect(d.isAggregated).toBe(true)
-    expect(d.category).toBe(Aggregated)
+    expect(d.category).toBe(AggregatedCategory)
   })
 
   it('has no UP for aggregated', () => {

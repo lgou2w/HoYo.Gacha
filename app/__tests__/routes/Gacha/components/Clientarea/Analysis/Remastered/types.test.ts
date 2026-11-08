@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { AccountBusiness } from '@/api/Account'
 import { BannerCategory, BannerStats, PityRarityStats, Rarity, UpRarityStats, UpWinRarityStats } from '@/routes/Gacha/api/stats'
-import { deriveColumnItem } from '@/routes/Gacha/components/Clientarea/Analysis/types'
+import { deriveColumnItem } from '@/routes/Gacha/components/Clientarea/Analysis/Remastered/types'
 import dayjs from '@/utilities/dayjs'
 
 const goldenStats = (overrides: Partial<UpWinRarityStats> = {}): UpWinRarityStats => ({
