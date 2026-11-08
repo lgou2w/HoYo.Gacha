@@ -4,6 +4,9 @@ import { BannerCategory } from '@/routes/Gacha/api/stats'
 
 export const ToolbarHeight = '4rem'
 
+export const AggregatedCategory = 'Aggregated'
+export type AggregatedCategory = typeof AggregatedCategory
+
 const StandardTicketCategories = new Set<BannerCategory>([
   BannerCategory.Beginner,
   BannerCategory.Permanent,

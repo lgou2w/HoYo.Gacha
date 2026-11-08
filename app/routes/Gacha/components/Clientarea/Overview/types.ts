@@ -1,8 +1,7 @@
 import { AccountBusiness } from '@/api/Account'
 import { LanguageMetadata } from '@/i18n'
 import { AggregatedStats, BannerCategory, BannerStats, Rarity, StatsRecord, UsedPity } from '@/routes/Gacha/api/stats'
-import { AggregatedCategory } from '@/routes/Gacha/components/Banner/CategoryName'
-import { hasUpBanner } from '@/routes/Gacha/components/types'
+import { AggregatedCategory, hasUpBanner } from '@/routes/Gacha/components/types'
 
 export type GridItemId = BannerCategory | AggregatedCategory
 

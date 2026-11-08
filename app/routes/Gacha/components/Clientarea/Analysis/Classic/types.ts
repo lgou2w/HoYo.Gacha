@@ -1,5 +1,5 @@
 import { BannerCategory, StatsRecord } from '@/routes/Gacha/api/stats'
-import { AggregatedCategory } from '@/routes/Gacha/components/Banner/CategoryName'
+import { AggregatedCategory } from '@/routes/Gacha/components/types'
 
 export type TableEntryCategory = BannerCategory | AggregatedCategory
 

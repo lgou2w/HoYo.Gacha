@@ -2,10 +2,8 @@ import { Caption2 } from '@fluentui/react-components'
 import { ZenlessZoneZero } from '@/api/Account'
 import { KnownI18nNs, useI18n } from '@/i18n'
 import { BannerCategory } from '@/routes/Gacha/api/stats'
+import { AggregatedCategory } from '@/routes/Gacha/components/types'
 import { useBusiness } from '@/routes/Gacha/contexts/Business/hooks'
-
-export const AggregatedCategory = 'Aggregated'
-export type AggregatedCategory = typeof AggregatedCategory
 
 export interface BannerCategoryNameProps {
   category: BannerCategory | AggregatedCategory

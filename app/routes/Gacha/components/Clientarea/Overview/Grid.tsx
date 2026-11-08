@@ -1,6 +1,6 @@
 import { useCallback, useMemo } from 'react'
 import { makeStyles, mergeClasses, tokens } from '@fluentui/react-components'
-import { AggregatedCategory } from '@/routes/Gacha/components/Banner/CategoryName'
+import { AggregatedCategory } from '@/routes/Gacha/components/types'
 import { useBannerSortable, useVisibleBanners } from '@/routes/Gacha/contexts/BannerSortable/hooks'
 import SortableList, { SortableListProps } from '@/routes/Gacha/contexts/Sortable/List'
 import { useGachaStats } from '@/routes/Gacha/contexts/Stats/hooks'

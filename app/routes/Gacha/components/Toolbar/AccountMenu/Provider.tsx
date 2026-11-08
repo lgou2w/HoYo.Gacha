@@ -1,8 +1,8 @@
 import { PropsWithChildren, useCallback, useMemo, useRef } from 'react'
+import { UpsertAccountDialogHandle } from '@/routes/Gacha/components/UpsertAccount/Dialog'
 import { useAccount, useSelectedAccountUidMutation } from '@/routes/Gacha/contexts/Account/hooks'
 import { useBusiness } from '@/routes/Gacha/contexts/Business/hooks'
 import { AccountMenuContext, AccountMenuContextValue, CheckedKey } from './types'
-import { UpsertAccountDialogHandle } from '../../UpsertAccount/Dialog'
 
 export default function AccountMenuProvider (props: PropsWithChildren) {
   const business = useBusiness()
