@@ -318,6 +318,8 @@ pub fn encode_params(input: &[(&str, Cow<'_, str>)]) -> Option<String> {
 // Tests
 #[cfg(test)]
 mod tests {
+  use std::assert_matches;
+
   use super::*;
 
   #[test]
@@ -328,7 +330,7 @@ mod tests {
     assert_eq!(parsed.gamebiz, GameServer::HKRPG_CN);
     assert_eq!(parsed.sign_type, "2");
     assert_eq!(parsed.authkey_ver, "1");
-    assert!(matches!(parsed.authkey, Cow::Owned(_))); // Owned
+    assert_matches!(parsed.authkey, Cow::Owned(_)); // Owned
     assert_eq!(parsed.authkey, "yourauthkey+"); // '+' == "%2B"
     assert_eq!(parsed.lang, "zh-cn");
     assert_eq!(parsed.auth_appid, None);

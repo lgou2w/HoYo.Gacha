@@ -416,6 +416,8 @@ where
 // Test
 #[cfg(test)]
 mod tests {
+  use std::assert_matches;
+
   use super::*;
 
   // SAFETY
@@ -436,12 +438,12 @@ mod tests {
     .await
     .unwrap_err();
 
-    assert!(matches!(
+    assert_matches!(
       err,
       GachaUrlValidationError::Parse {
         source: GachaUrlParseError::Invalid
       }
-    ));
+    );
   }
 
   #[tokio::test]
@@ -461,7 +463,7 @@ mod tests {
 
     // In lenient mode, invalid URLs are skipped; with no
     // other sources left to try, the result is NotFound.
-    assert!(matches!(err, GachaUrlValidationError::NotFound));
+    assert_matches!(err, GachaUrlValidationError::NotFound);
   }
 
   #[tokio::test]
@@ -471,7 +473,7 @@ mod tests {
       .await
       .unwrap_err();
 
-    assert!(matches!(err, GachaUrlValidationError::NotFound));
+    assert_matches!(err, GachaUrlValidationError::NotFound);
   }
 
   #[tokio::test]
@@ -495,7 +497,7 @@ mod tests {
     .unwrap_err();
 
     // Filtered out by `auth_appid` before any HTTP request → NotFound.
-    assert!(matches!(err, GachaUrlValidationError::NotFound));
+    assert_matches!(err, GachaUrlValidationError::NotFound);
   }
 
   #[tokio::test]
@@ -516,7 +518,7 @@ mod tests {
     .await
     .unwrap_err();
 
-    assert!(matches!(
+    assert_matches!(
       err,
       GachaUrlValidationError::InconsistentGamebiz {
         expected,
@@ -525,6 +527,6 @@ mod tests {
       } if expected == UID.gamebiz()
         && actual == GameServer::HKRPG_CN
         && region.is_none()
-    ));
+    );
   }
 }

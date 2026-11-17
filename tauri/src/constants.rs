@@ -2,7 +2,6 @@ use std::env;
 use std::path::PathBuf;
 use std::sync::LazyLock;
 
-use cfg_if::cfg_if;
 use reqwest::Client as Reqwest;
 use time::UtcOffset;
 
@@ -11,17 +10,20 @@ use time::UtcOffset;
 pub const ID: &str = "com.lgou2w.hoyo.gacha.v1";
 
 // App name and database name
-cfg_if! {if #[cfg(any(debug_assertions, test))] {
-  // for Development
-  pub const APP_NAME: &str = "__DEV__HoYo.Gacha";
-  pub const DATABASE: &str = "__DEV__HoYo.Gacha.v1.db";
-  pub const USER_AGENT: &str = concat!("__DEV__HoYo.Gacha/v", env!("CARGO_PKG_VERSION"));
-} else {
-  // for Production
-  pub const APP_NAME: &str = "HoYo.Gacha";
-  pub const DATABASE: &str = "HoYo.Gacha.v1.db";
-  pub const USER_AGENT: &str = concat!("HoYo.Gacha/v", env!("CARGO_PKG_VERSION"));
-}}
+cfg_select! {
+  any(debug_assertions, test) => {
+    // for Development
+    pub const APP_NAME: &str = "__DEV__HoYo.Gacha";
+    pub const DATABASE: &str = "__DEV__HoYo.Gacha.v1.db";
+    pub const USER_AGENT: &str = concat!("__DEV__HoYo.Gacha/v", env!("CARGO_PKG_VERSION"));
+  },
+  _ => {
+    // for Production
+    pub const APP_NAME: &str = "HoYo.Gacha";
+    pub const DATABASE: &str = "HoYo.Gacha.v1.db";
+    pub const USER_AGENT: &str = concat!("HoYo.Gacha/v", env!("CARGO_PKG_VERSION"));
+  },
+}
 
 #[deprecated = "Legacy"]
 pub const DATABASE_LEGACY: &str = "HoYo.Gacha.db";

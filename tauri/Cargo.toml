@@ -27,7 +27,6 @@ hg_url_parser  = { workspace = true }
 hg_url_scraper = { workspace = true }
 
 # Other crates
-cfg-if = { workspace = true }
 deadpool = { workspace = true, features = ["managed", "rt_tokio_1"] }
 deadpool-sync = { workspace = true }
 exponential-backoff = { workspace = true }

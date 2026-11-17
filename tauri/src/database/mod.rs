@@ -1,5 +1,5 @@
 use std::fmt;
-use std::path::{Path, PathBuf};
+use std::path::Path;
 use std::sync::Arc;
 
 use deadpool::managed::PoolError;
@@ -59,11 +59,16 @@ impl Database {
     // Database storage folder
     //   In debug mode  : is in the tauri folder
     //   In release mode: Current executable folder
-    cfg_if::cfg_if!(if #[cfg(any(debug_assertions, test))] {
-      let path = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join(constants::DATABASE);
-    } else {
-      let path = constants::EXE_WORKING_DIR.join(constants::DATABASE);
-    });
+    cfg_select! {
+      any(debug_assertions, test) => {
+        let path = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+          .join(constants::DATABASE);
+      },
+      _ => {
+        let path = constants::EXE_WORKING_DIR
+          .join(constants::DATABASE);
+      },
+    }
 
     Self::new_with(path).await
   }

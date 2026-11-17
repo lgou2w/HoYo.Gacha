@@ -72,16 +72,19 @@ impl MetadataService {
 }
 
 // Test only embedded metadata
-cfg_if::cfg_if!(if #[cfg(test)] {
-  static EMBEDDED: std::sync::LazyLock<MetadataServiceInner> =
-    std::sync::LazyLock::new(|| MetadataServiceInner::new().expect("Failed to load embedded metadata"));
+cfg_select! {
+  test => {
+    static EMBEDDED: std::sync::LazyLock<MetadataServiceInner> =
+      std::sync::LazyLock::new(|| MetadataServiceInner::new().expect("Failed to load embedded metadata"));
 
-  impl MetadataService {
-    pub fn embedded() -> &'static dyn Metadata {
-      &*EMBEDDED.native
+    impl MetadataService {
+      pub fn embedded() -> &'static dyn Metadata {
+        &*EMBEDDED.native
+      }
     }
-  }
-});
+  },
+  _ => {},
+}
 
 // region: Read Guard
 

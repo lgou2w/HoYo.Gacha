@@ -1,4 +1,3 @@
-use cfg_if::cfg_if;
 use time::format_description::FormatItem;
 use time::macros::format_description;
 use tracing::{Level, debug};
@@ -44,60 +43,63 @@ impl Tracing {
       .add_directive("wry=error".parse().unwrap());
 
     // Initialize the tracing subscriber
-    cfg_if! {if #[cfg(any(debug_assertions, test))] {
-      // Development logging to stdout
-      tracing_subscriber::registry()
-        .with(filter)
-        .with(fmt! { ansi: true, writer: std::io::stdout }.pretty())
-        .init();
+    cfg_select! {
+      any(debug_assertions, test) => {
+        // Development logging to stdout
+        tracing_subscriber::registry()
+          .with(filter)
+          .with(fmt! { ansi: true, writer: std::io::stdout }.pretty())
+          .init();
 
-      let appenders = None;
-    } else {
-      // Production logging with file appenders
-      use tracing_appender::non_blocking;
-      use tracing_appender::rolling::{RollingFileAppender, Rotation};
-      use tracing_subscriber::fmt::writer::MakeWriterExt;
+        let appenders = None;
+      },
+      _ => {
+        // Production logging with file appenders
+        use tracing_appender::non_blocking;
+        use tracing_appender::rolling::{RollingFileAppender, Rotation};
+        use tracing_subscriber::fmt::writer::MakeWriterExt;
 
-      use crate::constants;
+        use crate::constants;
 
-      // Log rotation settings
-      const LOGS_ROTATION: Rotation = Rotation::DAILY;
-      const LOGS_MAX_FILES: usize = 30;
-      const LOGS_PREFIX: &str = constants::APP_NAME;
-      const LOGS_SUFFIX: &str = "log";
+        // Log rotation settings
+        const LOGS_ROTATION: Rotation = Rotation::DAILY;
+        const LOGS_MAX_FILES: usize = 30;
+        const LOGS_PREFIX: &str = constants::APP_NAME;
+        const LOGS_SUFFIX: &str = "log";
 
-      // Log directory
-      let directory = constants::APP_LOCAL_DATA_DIR.join("Logs");
+        // Log directory
+        let directory = constants::APP_LOCAL_DATA_DIR.join("Logs");
 
-      // Create rolling file appenders
-      macro_rules! rolling {
-        ($directory:expr, prefix: $prefix:expr) => {
-          RollingFileAppender::builder()
-            .rotation(LOGS_ROTATION)
-            .max_log_files(LOGS_MAX_FILES)
-            .filename_suffix(LOGS_SUFFIX)
-            .filename_prefix($prefix)
-            .build($directory)
-            .expect("Failed to initialize rolling file appender")
-        };
-      }
-      let (debug, appender1) = non_blocking(rolling! { &directory, prefix: format!("{LOGS_PREFIX}.debug") });
-      let (info , appender2) = non_blocking(rolling! { &directory, prefix: LOGS_PREFIX });
+        // Create rolling file appenders
+        macro_rules! rolling {
+          ($directory:expr, prefix: $prefix:expr) => {
+            RollingFileAppender::builder()
+              .rotation(LOGS_ROTATION)
+              .max_log_files(LOGS_MAX_FILES)
+              .filename_suffix(LOGS_SUFFIX)
+              .filename_prefix($prefix)
+              .build($directory)
+              .expect("Failed to initialize rolling file appender")
+          };
+        }
+        let (debug, appender1) = non_blocking(rolling! { &directory, prefix: format!("{LOGS_PREFIX}.debug") });
+        let (info , appender2) = non_blocking(rolling! { &directory, prefix: LOGS_PREFIX });
 
-      // Set up the subscriber with multiple layers
-      tracing_subscriber::registry()
-        .with(filter)
-        .with(fmt! { ansi: false, writer: debug.with_max_level(Level::DEBUG) }.pretty())
-        .with(fmt! { ansi: false, writer: info .with_max_level(Level::INFO)  }.pretty())
-        .with(fmt! { ansi: true , writer: std::io::stdout }.pretty())
-        .init();
+        // Set up the subscriber with multiple layers
+        tracing_subscriber::registry()
+          .with(filter)
+          .with(fmt! { ansi: false, writer: debug.with_max_level(Level::DEBUG) }.pretty())
+          .with(fmt! { ansi: false, writer: info .with_max_level(Level::INFO)  }.pretty())
+          .with(fmt! { ansi: true , writer: std::io::stdout }.pretty())
+          .init();
 
-      // Keep the guards to flush logs on drop
-      let appenders = Some(vec![
-        appender1,
-        appender2,
-      ]);
-    }};
+        // Keep the guards to flush logs on drop
+        let appenders = Some(vec![
+          appender1,
+          appender2,
+        ]);
+      },
+    }
 
     // Log that tracing has been initialized
     debug!("Tracing initialized");

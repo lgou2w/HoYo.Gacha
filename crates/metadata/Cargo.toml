@@ -17,7 +17,6 @@ json = ["dep:serde", "dep:serde_json"]
 binary = []
 
 [dependencies]
-cfg-if = { workspace = true }
 serde = { workspace = true, features = ["derive"], optional = true }
 serde_json = { workspace = true, optional = true }
 snafu = { workspace = true }

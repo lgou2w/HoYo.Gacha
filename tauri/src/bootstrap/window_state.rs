@@ -37,13 +37,16 @@ impl WindowStateInner {
 pub struct WindowState(Arc<Mutex<WindowStateInner>>);
 
 static STATE_FILE: LazyLock<PathBuf> = LazyLock::new(|| {
-  cfg_if::cfg_if! {if #[cfg(any(debug_assertions, test))] {
-    PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-      .join("__DEV__HoYo.Gacha.WindowState.json")
-  } else {
-    crate::constants::APP_LOCAL_DATA_DIR
-      .join("WindowState.json")
-  }}
+  cfg_select! {
+    any(debug_assertions, test) => {
+      PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("__DEV__HoYo.Gacha.WindowState.json")
+    },
+    _ => {
+      crate::constants::APP_LOCAL_DATA_DIR
+        .join("WindowState.json")
+    },
+  }
 });
 
 impl WindowState {

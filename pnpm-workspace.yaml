@@ -1,2 +1,3 @@
+minimumReleaseAge: 10080
 allowBuilds:
   unrs-resolver: true
