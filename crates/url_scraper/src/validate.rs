@@ -280,7 +280,7 @@ impl<'a, C> VerifiedGachaUrl<'a, C> {
         continue;
       };
 
-      if log.uid == *uid {
+      if log.uid == uid.value() {
         return Ok(Self {
           uid,
           url: response.url,
@@ -301,7 +301,7 @@ impl<'a, C> VerifiedGachaUrl<'a, C> {
     // Apparently, these actual gacha urls do not match the expected uid
     if !actuals.is_empty() {
       return InconsistentUid {
-        expected: *uid,
+        expected: uid.value(),
         actuals,
       }
       .fail();

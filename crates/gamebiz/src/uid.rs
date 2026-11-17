@@ -18,14 +18,16 @@ impl Uid {
   }
 }
 
-impl std::ops::Deref for Uid {
-  type Target = u32;
+// Do not implement `Deref` for now;
+// use the `value()` method instead.
+// impl std::ops::Deref for Uid {
+//   type Target = u32;
 
-  #[inline]
-  fn deref(&self) -> &Self::Target {
-    &self.v
-  }
-}
+//   #[inline]
+//   fn deref(&self) -> &Self::Target {
+//     &self.v
+//   }
+// }
 
 impl Uid {
   /// Validates and parse a `Uid` from the given `game` and `uid` value.
