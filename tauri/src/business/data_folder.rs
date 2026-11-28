@@ -11,7 +11,7 @@ use tracing::{info, warn};
 
 use crate::constants;
 use crate::database::schemas::AccountBusiness;
-use crate::error::{CAUSE, DetailedError, KIND};
+use crate::error::{DetailedError, KIND, iopath_detail};
 
 #[derive(Clone, Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -47,14 +47,7 @@ impl DetailedError for DataFolderLocateError {
         KIND: stringify!(UnityLogNotFound),
         "path": format_args!("{}", path.display())
       }),
-      Self::OpenUnityLog { path, source } => json!({
-        KIND: stringify!(OpenUnityLog),
-        "path": format_args!("{}", path.display()),
-        CAUSE: {
-          KIND: format_args!("{:?}", source.kind()),
-          "message": source.to_string(),
-        }
-      }),
+      Self::OpenUnityLog { path, source } => iopath_detail(stringify!(OpenUnityLog), path, source),
       Self::Invalid => json!({
         KIND: stringify!(Invalid)
       }),

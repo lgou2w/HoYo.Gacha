@@ -1,5 +1,6 @@
 use std::error::Error as StdError;
 use std::io::Error as IoError;
+use std::path::Path;
 
 use serde::ser::SerializeStruct;
 use serde::{Serialize, Serializer};
@@ -69,7 +70,6 @@ pub const SERIALIZATION_MARKER: &str = "__HG_ERROR__";
 /// apart. Mirrors [`SERIALIZATION_MARKER`], which marks the same payload
 /// from the outer `Error<T>` wrapper.
 pub const KIND: &str = "kind";
-pub const CAUSE: &str = "cause";
 
 /// Build a `details` object for a variant that wraps a `std::io::Error`.
 ///
@@ -87,7 +87,18 @@ pub const CAUSE: &str = "cause";
 pub fn io_detail(kind: &str, err: &IoError) -> serde_json::Value {
   serde_json::json!({
     KIND: kind,
-    CAUSE: {
+    "cause": {
+      KIND: format_args!("{:?}", err.kind()),
+      "message": err.to_string(),
+    }
+  })
+}
+
+pub fn iopath_detail(kind: &str, path: &Path, err: &IoError) -> serde_json::Value {
+  serde_json::json!({
+    KIND: kind,
+    "path": format_args!("{}", path.display()),
+    "cause": {
       KIND: format_args!("{:?}", err.kind()),
       "message": err.to_string(),
     }
@@ -115,7 +126,7 @@ pub fn io_detail(kind: &str, err: &IoError) -> serde_json::Value {
 pub fn debug_detail(kind: &str, err: &dyn StdError) -> serde_json::Value {
   serde_json::json!({
     KIND: kind,
-    CAUSE: format_args!("{err:?}"),
+    "cause": format_args!("{err:?}"),
   })
 }
 
@@ -146,8 +157,8 @@ mod tests {
     let err = IoError::new(ErrorKind::NotFound, "test msg");
     let v = io_detail("Read", &err);
     assert_eq!(v[KIND], "Read");
-    assert_eq!(v[CAUSE][KIND], "NotFound");
-    assert_eq!(v[CAUSE]["message"], "test msg");
+    assert_eq!(v["cause"][KIND], "NotFound");
+    assert_eq!(v["cause"]["message"], "test msg");
   }
 
   #[test]
@@ -165,6 +176,6 @@ mod tests {
 
     let v = debug_detail("Reqwest", &Dummy);
     assert_eq!(v[KIND], "Reqwest");
-    assert_eq!(v[CAUSE], "Dummy");
+    assert_eq!(v["cause"], "Dummy");
   }
 }
