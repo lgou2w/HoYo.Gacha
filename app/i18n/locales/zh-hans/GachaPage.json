@@ -59,6 +59,94 @@
       "Overview": "概览",
       "Analysis": "分析",
       "Chart": "统计"
+    },
+    "Conversion": {
+      "Label": "导入 & 导出",
+      "Button": "转换向导",
+      "Import": {
+        "Label": "导入",
+        "Guide": "创建导入向导"
+      },
+      "Export": {
+        "Label": "导出",
+        "Selected": "导出当前账号",
+        "Customization": "自选业务导出"
+      },
+      "Dialog": {
+        "Title_Import": "导入向导",
+        "Title_ExportSelected": "导出当前账号",
+        "Title_ExportCustomization": "自选业务导出",
+        "Action": {
+          "Cancel": "取消",
+          "Previous": "上一步",
+          "Next": "下一步",
+          "Confirm": "确认",
+          "Close": "关闭",
+          "OpenWhenDone": "完成时打开"
+        },
+        "Form": {
+          "File": "文件",
+          "Folder": "目录",
+          "FilePlaceholder": "待导入的文件",
+          "FolderPlaceholder": "待导出的目录",
+          "Select": "选择...",
+          "Format": "格式",
+          "Version": "版本",
+          "Pretty": "美化数据",
+          "PrettyDescription": "启用后，数据将以易于阅读的格式输出。",
+          "Minimized": "最小化数据",
+          "MinimizedDescription": "启用后，一些可选字段不再导出。",
+          "Enabled": "启用",
+          "Disabled": "禁用",
+          "SaveOnConflict": "保存冲突时"
+        },
+        "Format": {
+          "ClassicUigf": "旧版 UIGF",
+          "ClassicSrgf": "旧版 SRGF",
+          "Uigf": "UIGF"
+        },
+        "SaveOnConflict": {
+          "Nothing": "忽略重复",
+          "Update": "更新重复"
+        },
+        "Confirm": {
+          "Empty": "没有可用的账号数据。",
+          "NothingSelected": "未选择任何账号。",
+          "Account": "账号",
+          "Count": "数量",
+          "LastTime": "最新记录",
+          "Lang": "语言"
+        },
+        "Progress": {
+          "Processing": "正在处理...",
+          "Writing": "正在写入数据...",
+          "Counter": "{{current}} / {{total}}",
+          "Percentage": "{{value}}%"
+        },
+        "Done": {
+          "ImportTitle": "导入完成",
+          "ExportTitle": "导出完成",
+          "Stat": {
+            "Imported": "读取记录",
+            "Changes": "写入变更",
+            "Skipped": "跳过账号",
+            "Accounts": "导出账号",
+            "Records": "导出记录"
+          },
+          "SourceFile": "来源文件",
+          "OutputFile": "输出文件",
+          "AccountDetails": "账号明细",
+          "SkippedAccounts": "跳过账号",
+          "NoImportedAccounts": "没有导入任何账号的数据。",
+          "NoExportedAccounts": "没有导出任何账号的数据。",
+          "RecordUnit": "条",
+          "CopyPath": "复制路径",
+          "OpenContainingFolder": "打开所在目录"
+        },
+        "SkipReason": {
+          "MissingInFile": "文件中缺少该账号的数据"
+        }
+      }
     }
   },
   "UpsertAccount": {

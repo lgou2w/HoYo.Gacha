@@ -3,6 +3,7 @@ import Spacing from '@/components/Spacing'
 import { ToolbarHeight } from '@/routes/Gacha/components/types'
 import AccountMenu from './AccountMenu'
 import ClientareaTabs from './ClientareaTabs'
+import Conversion from './Conversion'
 import GachaUrl from './GachaUrl'
 
 const useStyles = makeStyles({
@@ -35,6 +36,7 @@ export default function Toolbar () {
         <Spacing />
         <ClientareaTabs />
         <Spacing />
+        <Conversion />
       </div>
     </div>
   )

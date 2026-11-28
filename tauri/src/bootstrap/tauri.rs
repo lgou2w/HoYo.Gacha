@@ -52,6 +52,9 @@ pub async fn run(context: Context) -> ! {
         crate::bootstrap::handlers::system_fonts,
         crate::bootstrap::handlers::create_app_lnk,
         crate::bootstrap::handlers::open_database_folder,
+        crate::bootstrap::handlers::reveal_in_explorer,
+        crate::bootstrap::handlers::pick_file,
+        crate::bootstrap::handlers::pick_folder,
         // KValue
         crate::database::schemas::kvalue_handlers::database_find_kvalue,
         crate::database::schemas::kvalue_handlers::database_create_kvalue,
@@ -79,6 +82,12 @@ pub async fn run(context: Context) -> ! {
         crate::business::handlers::business_resolve_image,
         crate::business::handlers::business_analyze_records,
         crate::business::handlers::business_fetch_records,
+        crate::business::handlers::business_import_records_uigf_prepare,
+        crate::business::handlers::business_import_records_uigf_confirm,
+        crate::business::handlers::business_export_records_uigf_prepare,
+        crate::business::handlers::business_export_records_uigf_confirm,
+        crate::business::handlers::business_import_records_single,
+        crate::business::handlers::business_export_records_single,
       ])
       .build(generate_context!())
       .expect("error while building Tauri application");

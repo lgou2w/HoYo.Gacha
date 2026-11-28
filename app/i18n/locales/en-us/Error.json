@@ -36,5 +36,22 @@
     "InvalidUid": "Invalid $t(Common:{{keyof}}.Name) account uid: {{value}}",
     "InconsistentUid": "Scraped data uid does not match: expected {{expected}}, got {{actual}}",
     "Metadata": "Missing metadata item: $t(Common:{{keyof}}.Name), lang: {{lang}}, item name: {{itemName}}"
+  },
+  "UigfError": {
+    "UnsupportedVersion": "Unsupported UIGF version: {{actual}}. Expected: {{expected, list}}",
+    "InvalidUid": "Invalid $t(Common:{{keyof}}.Name) account uid: {{value}}",
+    "MappingGachaType": "Failed to map the UIGF gacha type: {{value}} (cursor: {{cursor}})",
+    "MetadataLocale": "Missing metadata locale for $t(Common:{{keyof}}.Name): {{lang}}",
+    "MetadataItem": "Missing metadata item: $t(Common:{{keyof}}.Name), lang: {{lang}}, {{field}}: {{value}} (cursor: {{cursor}})",
+    "CreateOutput": "Failed to create the output file: {{cause.message}} ({{cause.kind}}): {{path}}",
+    "Serialize": "Failed to serialize JSON: {{cause}}",
+    "OpenInput": "Failed to open the input file: {{cause.message}} ({{cause.kind}}): {{path}}",
+    "ReadInput": "Failed to read the input file: {{cause.message}} ({{cause.kind}})",
+    "Deserialize": "The file data does not match the expected format; failed to deserialize JSON: {{cause}}",
+    "InvalidVersion": "Invalid UIGF version string: {{value}}",
+    "InconsistentUid": "The owner uid of the UIGF data does not match. Expected: {{expected}}, actual: {{actual}}",
+    "RequiredField": "Invalid data. Missing required field: {{path}} (cursor: {{cursor}})",
+    "EmptySelection": "No business account selected.",
+    "VacantAccount": "No account information provided: $t(Common:{{keyof}}.Name) account uid: {{uid}}"
   }
 }

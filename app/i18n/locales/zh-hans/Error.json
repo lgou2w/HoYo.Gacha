@@ -36,5 +36,22 @@
     "InvalidUid": "无效的 $t(Common:{{keyof}}.Name) 账号 UID 值：{{value}}",
     "InconsistentUid": "抓取数据的 UID 不匹配：预期 {{expected}}，实际 {{actual}}",
     "Metadata": "缺失元数据条目：$t(Common:{{keyof}}.Name)，语言：{{lang}}，物品名称：{{itemName}}"
+  },
+  "UigfError": {
+    "UnsupportedVersion": "不受支持的 UIGF 版本：{{actual}}。预期：{{expected, list}}",
+    "InvalidUid": "无效的 $t(Common:{{keyof}}.Name) 账号 UID 值：{{value}}",
+    "MappingGachaType": "映射 UIGF 的 GachaType 失败: {{value}} (游标：{{cursor}})",
+    "MetadataLocale": "缺失元数据语言：$t(Common:{{keyof}}.Name)：{{lang}}",
+    "MetadataItem": "缺失元数据条目：$t(Common:{{keyof}}.Name)，语言：{{lang}}，{{field}}：{{value}} (游标：{{cursor}})",
+    "CreateOutput": "创建输出文件时错误：{{cause.message}} ({{cause.kind}})：{{path}}",
+    "Serialize": "序列化 JSON 时错误：{{cause}}",
+    "OpenInput": "打开输入文件时错误：{{cause.message}} ({{cause.kind}})：{{path}}",
+    "ReadInput": "读取输入文件时错误：{{cause.message}} ({{cause.kind}})",
+    "Deserialize": "待导入文件数据和格式不匹配，反序列化 JSON 时错误：{{cause}}",
+    "InvalidVersion": "无效的 UIGF 版本字符串：{{value}}",
+    "InconsistentUid": "UIGF 数据的拥有者 UID 不匹配。预期：{{expected}}，实际：{{actual}}",
+    "RequiredField": "数据不正确。缺失必选字段：{{path}} (游标：{{cursor}})",
+    "EmptySelection": "未选择任何业务账号。",
+    "VacantAccount": "未提供账号信息：$t(Common:{{keyof}}.Name) 账号 UID 值：{{uid}}"
   }
 }

@@ -1,10 +1,18 @@
+use std::collections::HashMap;
 use std::path::PathBuf;
 use std::time::Instant;
 
 use hg_gamebiz::Uid;
+use serde::Deserialize;
 use tauri::ipc::{Channel, IpcResponse, Response};
 use tracing::debug;
 
+use crate::business::conversion::{
+  ClassicSrgf, ClassicSrgfReader, ClassicSrgfWriter, ClassicUigf, ClassicUigfReader,
+  ClassicUigfWriter, ConversionReader, ConversionSummarizer, ConversionSummary, ConversionWriter,
+  ExportReport, ExportableAccount, ExportedAccount, ImportProgress, ImportReport, ImportSelection,
+  UigfError, UigfExportPlan, UigfReader, UigfSummarizer, UigfWriter,
+};
 use crate::business::data_folder::{
   DataFolder, DataFolderLocateError, DataFolderLocator, DataFolderLocatorFactory,
 };
@@ -13,9 +21,11 @@ use crate::business::img_resolver;
 use crate::business::metadata::TauriMetadataState;
 use crate::business::stats::{AnalyzeContext, AnalyzeRecord, GachaStats};
 use crate::business::url::{GachaUrl, GachaUrlError};
-use crate::database::schemas::{AccountBusiness, GachaRecordQuestioner};
+use crate::database::schemas::{
+  AccountBusiness, GachaRecordQuestioner, GachaRecordSaveOnConflict, save_transaction,
+};
 use crate::database::{DatabaseError, TauriDatabaseState};
-use crate::error::AppError;
+use crate::error::{AppError, BoxDynDetailedError, DetailedError};
 
 #[tauri::command]
 pub async fn business_validate_uid(business: AccountBusiness, uid: u32) -> Option<&'static str> {
@@ -144,4 +154,240 @@ pub async fn business_fetch_records(
   // notify the user that the fetching is completed
   let _ = hg_ffi::flash_window(None);
   result
+}
+
+// Import UIGF v4 Step 1: Summarize
+#[tauri::command]
+#[tracing::instrument]
+pub async fn business_import_records_uigf_prepare(
+  input: PathBuf,
+) -> Result<ConversionSummary, AppError<UigfError>> {
+  UigfSummarizer.summarize(input).map_err(Into::into)
+}
+
+// Import UIGF v4 Step 2: Confirm
+#[tauri::command]
+#[tracing::instrument(skip(database, metadata, progress_channel))]
+pub async fn business_import_records_uigf_confirm(
+  database: TauriDatabaseState<'_>,
+  metadata: TauriMetadataState<'_>,
+  input: PathBuf,
+  selection: ImportSelection,
+  save_on_conflict: Option<GachaRecordSaveOnConflict>,
+  progress_channel: Channel<ImportProgress>,
+) -> Result<ImportReport, BoxDynDetailedError> {
+  let metadata = { &*metadata.read().await };
+  let reader = UigfReader {
+    businesses: selection.businesses,
+    fallback_lang: selection.fallback_lang,
+  };
+
+  let records = reader.read(metadata, input).map_err(DetailedError::boxed)?;
+  let mut report = ImportReport::compute(&reader.businesses, &records);
+  let total = records.len() as u64;
+
+  let progress_channel_cloned = progress_channel.clone(); // Arc inner
+  report.total_changes = save_transaction(
+    &database,
+    records,
+    save_on_conflict.unwrap_or_default(),
+    Some(move |completes| {
+      let _ = progress_channel_cloned.send(ImportProgress::Saving {
+        current: completes,
+        total,
+      });
+    }),
+  )
+  .await
+  .map_err(DetailedError::boxed)?;
+
+  let _ = progress_channel.send(ImportProgress::Done);
+  Ok(report)
+}
+
+// Export UIGF v4 Step 1: Exportable
+#[tauri::command]
+#[tracing::instrument(skip(database))]
+pub async fn business_export_records_uigf_prepare(
+  database: TauriDatabaseState<'_>,
+) -> Result<Vec<ExportableAccount>, AppError<DatabaseError>> {
+  let accounts = database
+    .interact(|conn| conn.find_exportable_record_accounts())
+    .await?
+    .into_iter()
+    .map(Into::into)
+    .collect();
+
+  Ok(accounts)
+}
+
+// Export UIGF v4 Step 2: Confirm
+#[tauri::command]
+#[tracing::instrument(skip(database, metadata))]
+pub async fn business_export_records_uigf_confirm(
+  database: TauriDatabaseState<'_>,
+  metadata: TauriMetadataState<'_>,
+  plan: UigfExportPlan,
+  output_dir: PathBuf,
+  filename: String,
+  #[cfg(windows)] opener: Option<bool>,
+) -> Result<ExportReport, BoxDynDetailedError> {
+  let mut records = Vec::new();
+  let mut exported = Vec::new();
+
+  for (business, uids) in &plan.accounts {
+    for uid in uids.keys() {
+      let fetched = database
+        .interact({
+          let business = *business;
+          let uid = *uid;
+          move |conn| conn.find_gacha_records(business, uid)
+        })
+        .await
+        .map_err(DetailedError::boxed)?;
+
+      if fetched.is_empty() {
+        continue;
+      }
+
+      exported.push(ExportedAccount {
+        business: *business,
+        uid: *uid,
+        count: fetched.len() as u64,
+      });
+
+      records.extend(fetched);
+    }
+  }
+
+  let writer = UigfWriter {
+    uigf_version: plan.version,
+    businesses: plan.accounts.clone(),
+    export_time: time::OffsetDateTime::now_utc().to_offset(*crate::constants::LOCAL_OFFSET),
+    pretty: plan.pretty,
+    minimized: plan.minimized,
+  };
+
+  let metadata = { &*metadata.read().await };
+  let output = writer
+    .write(metadata, records, output_dir.join(&filename))
+    .map_err(DetailedError::boxed)?;
+
+  #[cfg(windows)]
+  if opener == Some(true) {
+    let _ = hg_ffi::open_with_explorer(&output);
+  }
+
+  Ok(ExportReport {
+    path: output,
+    exported,
+  })
+}
+
+// Classic UIGF / SRGF
+
+#[derive(Debug, Deserialize)]
+pub enum ConversionReaderFactory {
+  ClassicUigf(ClassicUigfReader),
+  ClassicSrgf(ClassicSrgfReader),
+}
+
+#[derive(Debug, Deserialize)]
+pub enum ConversionWriterFactory {
+  ClassicUigf(ClassicUigfWriter),
+  ClassicSrgf(ClassicSrgfWriter),
+}
+
+#[tauri::command]
+#[tracing::instrument(skip(database, metadata, progress_channel))]
+pub async fn business_import_records_single(
+  database: TauriDatabaseState<'_>,
+  metadata: TauriMetadataState<'_>,
+  reader: ConversionReaderFactory,
+  input: PathBuf,
+  save_on_conflict: Option<GachaRecordSaveOnConflict>,
+  progress_channel: Channel<ImportProgress>,
+) -> Result<ImportReport, BoxDynDetailedError> {
+  let metadata = { &*metadata.read().await };
+  let records = match reader {
+    ConversionReaderFactory::ClassicUigf(r) => r.read(metadata, &input),
+    ConversionReaderFactory::ClassicSrgf(r) => r.read(metadata, &input),
+  }
+  .map_err(DetailedError::boxed)?;
+
+  let mut businesses: HashMap<AccountBusiness, Vec<u32>> = HashMap::new();
+  for record in &records {
+    let uids = businesses.entry(record.business).or_default();
+    if !uids.contains(&record.uid) {
+      uids.push(record.uid);
+    }
+  }
+
+  let mut report = ImportReport::compute(&businesses, &records);
+  let total = records.len() as u64;
+
+  let progress_channel_cloned = progress_channel.clone();
+  report.total_changes = save_transaction(
+    &database,
+    records,
+    save_on_conflict.unwrap_or_default(),
+    Some(move |completes| {
+      let _ = progress_channel_cloned.send(ImportProgress::Saving {
+        current: completes,
+        total,
+      });
+    }),
+  )
+  .await
+  .map_err(DetailedError::boxed)?;
+
+  let _ = progress_channel.send(ImportProgress::Done);
+  Ok(report)
+}
+
+#[tauri::command]
+#[tracing::instrument(skip(database, metadata))]
+pub async fn business_export_records_single(
+  database: TauriDatabaseState<'_>,
+  metadata: TauriMetadataState<'_>,
+  writer: ConversionWriterFactory,
+  output_dir: PathBuf,
+  filename: String,
+  #[cfg(windows)] opener: Option<bool>,
+) -> Result<ExportReport, BoxDynDetailedError> {
+  let (business, uid) = match &writer {
+    ConversionWriterFactory::ClassicUigf(w) => (ClassicUigf::BUSINESS, w.uid),
+    ConversionWriterFactory::ClassicSrgf(w) => (ClassicSrgf::BUSINESS, w.uid),
+  };
+
+  let records = database
+    .interact(move |conn| conn.find_gacha_records(business, uid))
+    .await
+    .map_err(DetailedError::boxed)?;
+
+  let count = records.len() as u64;
+  let metadata = { &*metadata.read().await };
+  let output = match writer {
+    ConversionWriterFactory::ClassicUigf(w) => {
+      w.write(metadata, records, output_dir.join(&filename))
+    }
+    ConversionWriterFactory::ClassicSrgf(w) => {
+      w.write(metadata, records, output_dir.join(&filename))
+    }
+  }
+  .map_err(DetailedError::boxed)?;
+
+  #[cfg(windows)]
+  if opener == Some(true) {
+    let _ = hg_ffi::open_with_explorer(&output);
+  }
+
+  Ok(ExportReport {
+    path: output,
+    exported: vec![ExportedAccount {
+      business,
+      uid,
+      count,
+    }],
+  })
 }

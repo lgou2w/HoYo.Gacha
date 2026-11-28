@@ -1,5 +1,7 @@
 import { Account, AccountBusiness } from '@/api/Account'
+import { GachaRecord } from '@/api/GachaRecord'
 import { AppError, AppErrorOfKind, DatabaseError, NativeIoError, isAppError, isAppErrorOfKind } from '@/api/error'
+import { UigfVersion } from './conversion'
 
 export const NamedDataFolderLocateError = 'DataFolderLocateError' as const
 export type NamedDataFolderLocateError = typeof NamedDataFolderLocateError
@@ -242,4 +244,47 @@ export type GachaFetchError
 export function isGachaFetchError (error: unknown): error is GachaFetchError {
   return isAppError(error)
     && error.name === NamedGachaFetchError
+}
+
+export const NamedUigfError = 'UigfError' as const
+export type NamedUigfError = typeof NamedUigfError
+
+export enum UigfErrorKind {
+  UnsupportedVersion = 'UnsupportedVersion',
+  InvalidUid = 'InvalidUid',
+  MappingGachaType = 'MappingGachaType',
+  MetadataLocale = 'MetadataLocale',
+  MetadataItem = 'MetadataItem',
+  CreateOutput = 'CreateOutput',
+  Serialize = 'Serialize',
+  OpenInput = 'OpenInput',
+  ReadInput = 'ReadInput',
+  Deserialize = 'Deserialize',
+  InvalidVersion = 'InvalidVersion',
+  InconsistentUid = 'InconsistentUid',
+  RequiredField = 'RequiredField',
+  EmptySelection = 'EmptySelection',
+  VacantAccount = 'VacantAccount',
+}
+
+export type UigfError = AppError<NamedUigfError,
+  | { kind: UigfErrorKind.UnsupportedVersion, actual: UigfVersion, expected: UigfVersion[] }
+  | { kind: UigfErrorKind.InvalidUid, business: AccountBusiness, value: Account['uid'] }
+  | { kind: UigfErrorKind.MappingGachaType, value: number, cursor: number }
+  | { kind: UigfErrorKind.MetadataLocale, business: AccountBusiness, lang: GachaRecord<AccountBusiness>['lang'] }
+  | { kind: UigfErrorKind.MetadataItem, business: AccountBusiness, lang: GachaRecord<AccountBusiness>['lang'], field: string, value: string, cursor: number }
+  | { kind: UigfErrorKind.CreateOutput, path: string, cause: NativeIoError }
+  | { kind: UigfErrorKind.Serialize, cause: string }
+  | { kind: UigfErrorKind.OpenInput, path: string, cause: NativeIoError }
+  | { kind: UigfErrorKind.ReadInput, cause: NativeIoError }
+  | { kind: UigfErrorKind.Deserialize, cause: string }
+  | { kind: UigfErrorKind.InvalidVersion, value: string }
+  | { kind: UigfErrorKind.InconsistentUid, actual: Account['uid'], expected: Account['uid'] }
+  | { kind: UigfErrorKind.RequiredField, path: string, cursor: number }
+  | { kind: UigfErrorKind.EmptySelection }
+  | { kind: UigfErrorKind.VacantAccount, business: AccountBusiness, uid: Account['uid'] }
+>
+
+export function isUigfError (error: unknown): error is UigfError {
+  return isAppError(error) && error.name === NamedUigfError
 }

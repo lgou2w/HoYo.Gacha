@@ -65,6 +65,20 @@ export function invalidateGachaStatsQuery<T extends AccountBusiness> (
   })
 }
 
+/**
+ * Invalidate every cached stats query of one business, regardless of `uid` or
+ * `customLocale`.
+ *
+ * The query key starts with the business key, so a two-element prefix matches
+ * all of its variants. Used after an import wrote records for one or more
+ * accounts — the caller does not know which `uid` is currently selected.
+ */
+export function invalidateBusinessGachaStatsQueries (keyof: KeyofAccountBusiness) {
+  return queryClient.invalidateQueries({
+    queryKey: [keyof, KeyGachaStats],
+  })
+}
+
 export function removeGachaStatsQuery<T extends AccountBusiness> (
   args: GachaStatsQueryArgs<T>,
 ) {

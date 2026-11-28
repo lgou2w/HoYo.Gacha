@@ -19,6 +19,18 @@ export interface Environment {
   isWindows11: boolean
 }
 
+export interface PickFileArgs extends Record<string, unknown> {
+  title?: string | null
+  directory?: string | null
+  /** [name, extension[]] */
+  filters?: [string, string[]][]
+}
+
+export interface PickFolderArgs extends Record<string, unknown> {
+  title?: string | null
+  directory?: string | null
+}
+
 // commands
 export const AppCommands = {
   locale:
@@ -35,6 +47,20 @@ export const AppCommands = {
 
   openDatabaseFolder:
     declareCommand<undefined>('open_database_folder'),
+
+  /**
+   * Open the system file explorer at `path`, selecting it when possible.
+   * Uses `explorer /select,` on the backend, so both files and directories are
+   * revealed inside their parent folder.
+   */
+  revealInExplorer:
+    declareCommand<{ path: string }>('reveal_in_explorer'),
+
+  pickFile:
+    declareCommand<PickFileArgs, string | null>('pick_file'),
+
+  pickFolder:
+    declareCommand<PickFolderArgs, string | null>('pick_folder'),
 } as const
 
 Object.freeze(AppCommands)

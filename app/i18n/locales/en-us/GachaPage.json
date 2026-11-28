@@ -59,6 +59,94 @@
       "Overview": "Overview",
       "Analysis": "Analysis",
       "Chart": "Chart"
+    },
+    "Conversion": {
+      "Label": "Import & Export",
+      "Button": "Conversion Guide",
+      "Import": {
+        "Label": "Import",
+        "Guide": "Create import guide"
+      },
+      "Export": {
+        "Label": "Export",
+        "Selected": "Export selected account",
+        "Customization": "Export custom business"
+      },
+      "Dialog": {
+        "Title_Import": "Import Guide",
+        "Title_ExportSelected": "Export Selected Account",
+        "Title_ExportCustomization": "Export Custom Business",
+        "Action": {
+          "Cancel": "Cancel",
+          "Previous": "Back",
+          "Next": "Next",
+          "Confirm": "Confirm",
+          "Close": "Close",
+          "OpenWhenDone": "Open when done"
+        },
+        "Form": {
+          "File": "File",
+          "Folder": "Folder",
+          "FilePlaceholder": "File to import",
+          "FolderPlaceholder": "Folder to export into",
+          "Select": "Select...",
+          "Format": "Format",
+          "Version": "Version",
+          "Pretty": "Pretty print",
+          "PrettyDescription": "When enabled, the data is written in a human-readable format.",
+          "Minimized": "Minimize data",
+          "MinimizedDescription": "When enabled, some optional fields are no longer exported.",
+          "Enabled": "Enabled",
+          "Disabled": "Disabled",
+          "SaveOnConflict": "On conflict"
+        },
+        "Format": {
+          "ClassicUigf": "Legacy UIGF",
+          "ClassicSrgf": "Legacy SRGF",
+          "Uigf": "UIGF"
+        },
+        "SaveOnConflict": {
+          "Nothing": "Ignore duplicates",
+          "Update": "Update duplicates"
+        },
+        "Confirm": {
+          "Empty": "No available account data.",
+          "NothingSelected": "No account selected.",
+          "Account": "Account",
+          "Count": "Count",
+          "LastTime": "Latest record",
+          "Lang": "Language"
+        },
+        "Progress": {
+          "Processing": "Processing...",
+          "Writing": "Writing data...",
+          "Counter": "{{current}} / {{total}}",
+          "Percentage": "{{value}}%"
+        },
+        "Done": {
+          "ImportTitle": "Import complete",
+          "ExportTitle": "Export complete",
+          "Stat": {
+            "Imported": "Records read",
+            "Changes": "Records written",
+            "Skipped": "Skipped accounts",
+            "Accounts": "Exported accounts",
+            "Records": "Exported records"
+          },
+          "SourceFile": "Source file",
+          "OutputFile": "Output file",
+          "AccountDetails": "Account details",
+          "SkippedAccounts": "Skipped accounts",
+          "NoImportedAccounts": "No account data was imported.",
+          "NoExportedAccounts": "No account data was exported.",
+          "RecordUnit": "records",
+          "CopyPath": "Copy path",
+          "OpenContainingFolder": "Open containing folder"
+        },
+        "SkipReason": {
+          "MissingInFile": "The account data is missing from the file"
+        }
+      }
     }
   },
   "UpsertAccount": {

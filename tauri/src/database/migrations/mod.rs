@@ -26,6 +26,7 @@ define_migrations! {
   V2_GACHA_RECORDS_PK        : "20250719_gacha_records_pk.sql",
   V3_GACHA_RECORDS_PROPERTIES: "20251102_gacha_records_properties.sql",
   V4_DROP_REDUNDANT_INDEXES  : "20260923_drop_redundant_indexes.sql",
+  V5_GACHA_RECORDS_TIME_INDEX: "20261126_gacha_records_time_index.sql",
 }
 
 #[tracing::instrument(skip_all)]

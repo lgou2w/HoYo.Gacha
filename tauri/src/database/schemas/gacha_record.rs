@@ -149,6 +149,31 @@ impl From<GachaRecord> for AnalysisGachaRecord {
   }
 }
 
+#[derive(Clone, Debug)]
+pub struct ExportableAccountRow {
+  pub business: AccountBusiness,
+  pub uid: u32,
+  pub display_name: Option<String>,
+  pub record_count: u64,
+  pub last_time: Option<OffsetDateTime>,
+  pub last_lang: String,
+}
+
+impl TryFrom<&Row<'_>> for ExportableAccountRow {
+  type Error = rusqlite::Error;
+
+  fn try_from(row: &Row<'_>) -> Result<Self, Self::Error> {
+    Ok(Self {
+      business: row.get("business")?,
+      uid: row.get("uid")?,
+      display_name: row.get("display_name")?,
+      record_count: row.get::<_, i64>("record_count")? as u64,
+      last_time: row.get("last_time")?,
+      last_lang: row.get("last_lang")?,
+    })
+  }
+}
+
 impl_questioner_with_handlers! {
   #[gacha_record_handlers]
   GachaRecord of GachaRecordQuestioner,
@@ -187,6 +212,9 @@ impl_questioner_with_handlers! {
         business: AccountBusiness,
         uid: u32
       }: fetch_all -> Vec<AnalysisGachaRecord>,
+
+  "SELECT `business`, `uid`, `record_count`, `last_time`, `last_lang`, `display_name` FROM (SELECT `cnt`.`business`, `cnt`.`uid`, `cnt`.`record_count`, `cnt`.`last_time`, `gacha`.`lang` AS `last_lang`, CASE WHEN `acc`.`properties` IS NOT NULL AND json_valid(`acc`.`properties`) THEN CAST(json_extract(`acc`.`properties`, '$.displayName') AS TEXT) END AS `display_name` FROM (SELECT `business`, `uid`, COUNT(*) AS `record_count`, MAX(`time`) AS `last_time` FROM `HG_GACHA_RECORDS` GROUP BY `business`, `uid`) `cnt` JOIN `HG_GACHA_RECORDS` `gacha` ON `gacha`.`rowid` = (SELECT `pick`.`rowid` FROM `HG_GACHA_RECORDS` `pick` WHERE `pick`.`business` = `cnt`.`business` AND `pick`.`uid` = `cnt`.`uid` AND `pick`.`time` = `cnt`.`last_time` ORDER BY `pick`.`id` DESC, `pick`.`gacha_type` DESC LIMIT 1) LEFT JOIN `HG_ACCOUNTS` `acc` ON `acc`.`business` = `gacha`.`business` AND `acc`.`uid` = `gacha`.`uid`) `t` ORDER BY `t`.`business`, `t`.`uid`;"
+    = find_exportable_record_accounts {}: fetch_all -> Vec<ExportableAccountRow>,
 }
 
 // Saver transaction

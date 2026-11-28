@@ -1,6 +1,10 @@
 import { BorderRadiusTokens, FluentProviderCustomStyleHooks, FontSizeTokens, HorizontalSpacingTokens, LineHeightTokens, StrokeWidthTokens, VerticalSpacingTokens } from '@fluentui/react-components'
 import useBadgeStyles from './useBadgeStyles'
 import useButtonStyles from './useButtonStyles'
+import useDialogActionsStyles from './useDialogActionsStyles'
+import useDialogBodyStyles from './useDialogBodyStyles'
+import useDialogContentStyles from './useDialogContentStyles'
+import useDialogSurfaceStyles from './useDialogSurfaceStyles'
 import useDividerStyles from './useDividierStyles'
 import useFieldStyles from './useFieldStyles'
 import useInputStyles from './useInputStyles'
@@ -12,6 +16,8 @@ import useMenuItemStyles from './useMenuItemStyles'
 import useMenuListStyles from './useMenuListStyles'
 import useMenuPopoverStyles from './useMenuPopoverStyles'
 import useMenuSplitGroupStyles from './useMenuSplitGroupStyles'
+import useMessageBarStyles from './useMessageBarStyles'
+import useRadioStyles from './useRadioStyles'
 import useSkeletonItemStyles from './useSkeletonItemStyles'
 import useSpinnerStyles from './useSpinnerStyles'
 import useSplitButtonStyles from './useSplitButtonStyles'
@@ -107,6 +113,10 @@ type CustomStyleHook = (state: unknown) => void
 export const CustomStyleHooks: FluentProviderCustomStyleHooks = {
   useBadgeStyles_unstable: useBadgeStyles as CustomStyleHook,
   useButtonStyles_unstable: useButtonStyles as CustomStyleHook,
+  useDialogActionsStyles_unstable: useDialogActionsStyles as CustomStyleHook,
+  useDialogBodyStyles_unstable: useDialogBodyStyles as CustomStyleHook,
+  useDialogContentStyles_unstable: useDialogContentStyles as CustomStyleHook,
+  useDialogSurfaceStyles_unstable: useDialogSurfaceStyles as CustomStyleHook,
   useDividerStyles_unstable: useDividerStyles as CustomStyleHook,
   useFieldStyles_unstable: useFieldStyles as CustomStyleHook,
   useInputStyles_unstable: useInputStyles as CustomStyleHook,
@@ -118,6 +128,8 @@ export const CustomStyleHooks: FluentProviderCustomStyleHooks = {
   useMenuListStyles_unstable: useMenuListStyles as CustomStyleHook,
   useMenuPopoverStyles_unstable: useMenuPopoverStyles as CustomStyleHook,
   useMenuSplitGroupStyles_unstable: useMenuSplitGroupStyles as CustomStyleHook,
+  useMessageBarStyles_unstable: useMessageBarStyles as CustomStyleHook,
+  useRadioStyles_unstable: useRadioStyles as CustomStyleHook,
   useSkeletonItemStyles_unstable: useSkeletonItemStyles as CustomStyleHook,
   useSpinnerStyles_unstable: useSpinnerStyles as CustomStyleHook,
   useSplitButtonStyles_unstable: useSplitButtonStyles as CustomStyleHook,

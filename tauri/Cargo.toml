@@ -52,4 +52,5 @@ windows-version = { workspace = true }
 tauri-build = { workspace = true, features = ["config-toml"] }
 
 [dev-dependencies]
+tempfile = { workspace = true }
 tokio = { workspace = true, features = ["full"] }

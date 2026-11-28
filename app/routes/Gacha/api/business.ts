@@ -3,6 +3,7 @@ import { Account, AccountBusiness } from '@/api/Account'
 import { GachaRecord, GachaType } from '@/api/GachaRecord'
 import { Command, declareCommand } from '@/api/command'
 import { LanguageMetadata } from '@/i18n'
+import { ConversionReaderFactory, ConversionSummary, ConversionWriterFactory, ExportReport, ExportableAccount, ImportProgress, ImportReport, ImportSelection, UigfExportPlan } from './conversion'
 import { BannerCategory, GachaStats, StatsRecord } from './stats'
 
 export type ValidateUidArgs
@@ -125,6 +126,56 @@ export interface FetchRecordsArgs<T extends AccountBusiness> extends Record<stri
 export type FetchRecords
   = <T extends AccountBusiness> (args: FetchRecordsArgs<T>) => Promise<number>
 
+export interface ImportRecordsUigfPrepareArgs extends Record<string, unknown> {
+  input: string
+}
+
+export type ImportRecordsUigfPrepare
+  = Command<ImportRecordsUigfPrepareArgs, ConversionSummary>
+
+export interface ImportRecordsUigfConfirmArgs extends Record<string, unknown> {
+  input: string
+  selection: ImportSelection
+  saveOnConflict?: SaveOnConflict
+  progressChannel: Channel<ImportProgress>
+}
+
+export type ImportRecordsUigfConfirm
+  = Command<ImportRecordsUigfConfirmArgs, ImportReport>
+
+export interface ImportRecordsSingleArgs extends Record<string, unknown> {
+  reader: ConversionReaderFactory
+  input: string
+  saveOnConflict?: SaveOnConflict
+  progressChannel: Channel<ImportProgress>
+}
+
+export type ImportRecordsSingle
+  = Command<ImportRecordsSingleArgs, ImportReport>
+
+export type ExportRecordsUigfPrepare
+  = Command<undefined, ExportableAccount[]>
+
+export interface ExportRecordsUigfConfirmArgs extends Record<string, unknown> {
+  plan: UigfExportPlan
+  outputDir: string
+  filename: string
+  opener?: boolean | null
+}
+
+export type ExportRecordsUigfConfirm
+  = Command<ExportRecordsUigfConfirmArgs, ExportReport>
+
+export interface ExportRecordsSingleArgs extends Record<string, unknown> {
+  writer: ConversionWriterFactory
+  outputDir: string
+  filename: string
+  opener?: boolean | null
+}
+
+export type ExportRecordsSingle
+  = Command<ExportRecordsSingleArgs, ExportReport>
+
 // commands
 export const BusinessCommands = {
   validateUid:
@@ -160,6 +211,30 @@ export const BusinessCommands = {
    */
   fetchRecords:
     declareCommand('business_fetch_records') as FetchRecords,
+
+  /** @throws `UigfError` */
+  importRecordsUigfPrepare:
+    declareCommand('business_import_records_uigf_prepare') as ImportRecordsUigfPrepare,
+
+  /** @throws `UigfError` | `DatabaseError` */
+  importRecordsUigfConfirm:
+    declareCommand('business_import_records_uigf_confirm') as ImportRecordsUigfConfirm,
+
+  /** @throws `UigfError` | `DatabaseError` */
+  importRecordsSingle:
+    declareCommand('business_import_records_single') as ImportRecordsSingle,
+
+  /** @throws `DatabaseError` */
+  exportRecordsUigfPrepare:
+    declareCommand('business_export_records_uigf_prepare') as ExportRecordsUigfPrepare,
+
+  /** @throws `UigfError` | `DatabaseError` */
+  exportRecordsUigfConfirm:
+    declareCommand('business_export_records_uigf_confirm') as ExportRecordsUigfConfirm,
+
+  /** @throws `UigfError` | `DatabaseError` */
+  exportRecordsSingle:
+    declareCommand('business_export_records_single') as ExportRecordsSingle,
 } as const
 
 Object.freeze(BusinessCommands)
