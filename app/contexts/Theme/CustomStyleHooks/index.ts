@@ -1,6 +1,7 @@
 import { BorderRadiusTokens, FluentProviderCustomStyleHooks, FontSizeTokens, HorizontalSpacingTokens, LineHeightTokens, StrokeWidthTokens, VerticalSpacingTokens } from '@fluentui/react-components'
 import useBadgeStyles from './useBadgeStyles'
 import useButtonStyles from './useButtonStyles'
+import useCheckboxStyles from './useCheckboxStyles'
 import useDialogActionsStyles from './useDialogActionsStyles'
 import useDialogBodyStyles from './useDialogBodyStyles'
 import useDialogContentStyles from './useDialogContentStyles'
@@ -113,6 +114,7 @@ type CustomStyleHook = (state: unknown) => void
 export const CustomStyleHooks: FluentProviderCustomStyleHooks = {
   useBadgeStyles_unstable: useBadgeStyles as CustomStyleHook,
   useButtonStyles_unstable: useButtonStyles as CustomStyleHook,
+  useCheckboxStyles_unstable: useCheckboxStyles as CustomStyleHook,
   useDialogActionsStyles_unstable: useDialogActionsStyles as CustomStyleHook,
   useDialogBodyStyles_unstable: useDialogBodyStyles as CustomStyleHook,
   useDialogContentStyles_unstable: useDialogContentStyles as CustomStyleHook,
