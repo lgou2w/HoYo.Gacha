@@ -11,8 +11,8 @@ const useStyles = makeStyles({
   root: {
     gap: '0.5rem',
     maxHeight: [
-      'calc(100vh - 2 * 3rem)',
-      'calc(100dvh - 2 * 3rem)',
+      'calc(100vh - 2 * 1.5rem)',
+      'calc(100dvh - 2 * 1.5rem)',
     ],
   },
 })
