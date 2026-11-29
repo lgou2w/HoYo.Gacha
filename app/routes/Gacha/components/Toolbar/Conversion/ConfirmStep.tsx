@@ -280,6 +280,7 @@ function TableItemRow (props: TableItemRowProps) {
               value={lang}
               disabled={!selected}
               onOptionSelect={handleLangSelect(keyof, uid)}
+              positioning="below-end"
             >
               {SupportedLanguages.map((language) => (
                 <Option key={language} value={KnownLanguages[language].constants.gacha}>
