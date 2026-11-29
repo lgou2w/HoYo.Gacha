@@ -20,8 +20,7 @@ export default function ColorScheme () {
     if (Options.includes(option)) {
       setColorScheme(option === System
         ? null
-        : option,
-      )
+        : option)
     }
   }, [setColorScheme])
 

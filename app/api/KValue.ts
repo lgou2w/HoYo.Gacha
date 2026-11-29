@@ -21,16 +21,16 @@ export type CreateKValueArgs
 export type CreateKValue
   = Command<CreateKValueArgs, KValue>
 
-export type UpdateKValueArgs
-  = & Pick<KValue, 'key' | 'val'>
-    & Partial<Pick<KValue, 'updatedAt'>>
+export type UpdateKValueArgs =
+  & Pick<KValue, 'key' | 'val'>
+  & Partial<Pick<KValue, 'updatedAt'>>
 
 export type UpdateKValue
   = Command<UpdateKValueArgs, KValue | null>
 
-export type UpsertKValueArgs
-  = & Pick<KValue, 'key' | 'val'>
-    & Partial<Pick<KValue, 'updatedAt'>>
+export type UpsertKValueArgs =
+  & Pick<KValue, 'key' | 'val'>
+  & Partial<Pick<KValue, 'updatedAt'>>
 
 export type UpsertKValue
   = Command<UpsertKValueArgs, KValue>

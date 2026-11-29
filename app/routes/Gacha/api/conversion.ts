@@ -60,9 +60,9 @@ export interface ImportReport {
   skippedAccounts: SkippedAccount[]
 }
 
-export type ImportProgress
-  = | { phase: 'saving', current: number, total: number }
-    | { phase: 'done' }
+export type ImportProgress =
+  | { phase: 'saving', current: number, total: number }
+  | { phase: 'done' }
 
 export interface ExportableAccount {
   business: AccountBusiness
@@ -122,10 +122,10 @@ export interface ClassicSrgfWriterOptions {
   pretty?: boolean | null
 }
 
-export type ConversionReaderFactory
-  = | { ClassicUigf: ClassicUigfReaderOptions }
-    | { ClassicSrgf: ClassicSrgfReaderOptions }
+export type ConversionReaderFactory =
+  | { ClassicUigf: ClassicUigfReaderOptions }
+  | { ClassicSrgf: ClassicSrgfReaderOptions }
 
-export type ConversionWriterFactory
-  = | { ClassicUigf: ClassicUigfWriterOptions }
-    | { ClassicSrgf: ClassicSrgfWriterOptions }
+export type ConversionWriterFactory =
+  | { ClassicUigf: ClassicUigfWriterOptions }
+  | { ClassicSrgf: ClassicSrgfWriterOptions }

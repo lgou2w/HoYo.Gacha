@@ -46,7 +46,14 @@ export interface UseUpsertAccountFormOptions {
 export function useUpsertAccountForm (options: UseUpsertAccountFormOptions) {
   const { t, i18nScope, business, accounts, owner, onSuccess } = options
   const {
-    control, formState, handleSubmit, getFieldState, getValues, trigger, setError, setValue,
+    control,
+    formState,
+    handleSubmit,
+    getFieldState,
+    getValues,
+    trigger,
+    setError,
+    setValue,
   } = useForm<UpsertAccountFormValues>({
     mode: 'onChange',
     defaultValues: { uid: '', displayName: '', dataFolder: '' },

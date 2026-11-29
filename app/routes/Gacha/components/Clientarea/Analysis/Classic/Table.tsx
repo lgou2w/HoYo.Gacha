@@ -1,9 +1,5 @@
 import { ReactNode, useMemo } from 'react'
-import {
-  Table, TableBody, TableCell, TableHeader, TableHeaderCell, TableRow,
-  makeStyles, mergeClasses, tableCellClassNames, tableHeaderCellClassNames, tableRowClassNames, tokens,
-  typographyStyles,
-} from '@fluentui/react-components'
+import { Table, TableBody, TableCell, TableHeader, TableHeaderCell, TableRow, makeStyles, mergeClasses, tableCellClassNames, tableHeaderCellClassNames, tableRowClassNames, tokens, typographyStyles } from '@fluentui/react-components'
 import { TableAltTextRegular } from '@fluentui/react-icons'
 import { AccountBusiness, MiliastraWonderland, ZenlessZoneZero } from '@/api/Account'
 import { KnownI18nNs, UseI18n, useI18n } from '@/i18n'

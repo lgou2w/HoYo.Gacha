@@ -60,9 +60,16 @@ export default function UpsertAccountForm (props: UpsertAccountFormProps) {
   const business = useBusiness()
   const { accounts } = useAccount()
   const {
-    control, formState, isEditMode, disabled, onSubmit,
-    uidRules, displayNameRules, dataFolderRules,
-    handleAutoFind, handleManualFind,
+    control,
+    formState,
+    isEditMode,
+    disabled,
+    onSubmit,
+    uidRules,
+    displayNameRules,
+    dataFolderRules,
+    handleAutoFind,
+    handleManualFind,
   } = useUpsertAccountForm({
     t,
     i18nScope: I18nScope,
@@ -200,8 +207,14 @@ function useValidationDisplay (
 
 function InputField<T extends FieldPath<FormValues>> (props: InputFieldProps<T>) {
   const {
-    label, placeholder, validMessage, required, readOnly,
-    contentBefore, contentAfter, disabled,
+    label,
+    placeholder,
+    validMessage,
+    required,
+    readOnly,
+    contentBefore,
+    contentAfter,
+    disabled,
     ...rest
   } = props
 
@@ -242,8 +255,13 @@ function InputField<T extends FieldPath<FormValues>> (props: InputFieldProps<T>)
 
 function TextareaField<T extends FieldPath<FormValues>> (props: TextareaFieldProps<T>) {
   const {
-    label, placeholder, required, readOnly, validMessage,
-    rows, disabled,
+    label,
+    placeholder,
+    required,
+    readOnly,
+    validMessage,
+    rows,
+    disabled,
     ...rest
   } = props
 

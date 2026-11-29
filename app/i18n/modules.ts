@@ -52,9 +52,7 @@ async function readLocale (): Promise<string> {
 const KnownLanguageMappings = Object
   .entries(KnownLanguages)
   .reduce((acc, [, { code, matches }]) => {
-    acc.push([code,
-      { matches: matches as RegExp | string[] },
-    ])
+    acc.push([code, { matches: matches as RegExp | string[] }])
     return acc
   }, [] as [Language, { matches: RegExp | string[] }][])
 

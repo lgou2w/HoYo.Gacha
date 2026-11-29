@@ -449,8 +449,7 @@ export default function ConversionProvider (props: PropsWithChildren<ConversionP
 
   const hasSelectedAccount = useMemo(() => {
     return Object.values(state.accounts).some((uids) =>
-      Object.values(uids).some((account) => account.checked),
-    )
+      Object.values(uids).some((account) => account.checked))
   }, [state.accounts])
 
   const canSubmit = state.phase === ConversionPhase.Confirm && hasSelectedAccount

@@ -159,8 +159,7 @@ function FieldUigfVersion () {
 
   if (state.format !== ConversionFormat.ClassicUigf
     && state.format !== ConversionFormat.ClassicSrgf
-    && state.format !== ConversionFormat.Uigf
-  ) {
+    && state.format !== ConversionFormat.Uigf) {
     return null
   }
 

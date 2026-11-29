@@ -202,11 +202,11 @@ export function isGachaUrlInconsistentUid (
 }
 
 // See: tauri/src/business/url.rs
-export type GachaUrlError
-  = | GachaUrlFindError
-    | GachaUrlParseError
-    | GachaUrlRequestError
-    | GachaUrlValidationError
+export type GachaUrlError =
+  | GachaUrlFindError
+  | GachaUrlParseError
+  | GachaUrlRequestError
+  | GachaUrlValidationError
 
 export const NamedGachaFetchError = 'GachaFetchError'
 export type NamedGachaFetchError = typeof NamedGachaFetchError
@@ -217,29 +217,29 @@ export enum GachaFetchErrorKind {
   Metadata = 'Metadata',
 }
 
-export type GachaFetchError
-  = | GachaUrlParseError
-    | GachaUrlRequestError
-    | DatabaseError
-    | AppError<
-      NamedGachaFetchError,
-      | {
-        kind: GachaFetchErrorKind.InvalidUid
-        business: AccountBusiness
-        value: Account['uid']
-      }
-      | {
-        kind: GachaFetchErrorKind.InconsistentUid
-        expected: Account['uid']
-        actual: Account['uid']
-      }
-      | {
-        kind: GachaFetchErrorKind.Metadata
-        business: AccountBusiness
-        lang: string
-        itemName: string
-      }
-    >
+export type GachaFetchError =
+  | GachaUrlParseError
+  | GachaUrlRequestError
+  | DatabaseError
+  | AppError<
+    NamedGachaFetchError,
+    | {
+      kind: GachaFetchErrorKind.InvalidUid
+      business: AccountBusiness
+      value: Account['uid']
+    }
+    | {
+      kind: GachaFetchErrorKind.InconsistentUid
+      expected: Account['uid']
+      actual: Account['uid']
+    }
+    | {
+      kind: GachaFetchErrorKind.Metadata
+      business: AccountBusiness
+      lang: string
+      itemName: string
+    }
+  >
 
 export function isGachaFetchError (error: unknown): error is GachaFetchError {
   return isAppError(error)
@@ -267,8 +267,7 @@ export enum UigfErrorKind {
   VacantAccount = 'VacantAccount',
 }
 
-export type UigfError = AppError<NamedUigfError,
-  | { kind: UigfErrorKind.UnsupportedVersion, actual: UigfVersion, expected: UigfVersion[] }
+export type UigfError = AppError<NamedUigfError, | { kind: UigfErrorKind.UnsupportedVersion, actual: UigfVersion, expected: UigfVersion[] }
   | { kind: UigfErrorKind.InvalidUid, business: AccountBusiness, value: Account['uid'] }
   | { kind: UigfErrorKind.MappingGachaType, value: number, cursor: number }
   | { kind: UigfErrorKind.MetadataLocale, business: AccountBusiness, lang: GachaRecord<AccountBusiness>['lang'] }
@@ -282,8 +281,7 @@ export type UigfError = AppError<NamedUigfError,
   | { kind: UigfErrorKind.InconsistentUid, actual: Account['uid'], expected: Account['uid'] }
   | { kind: UigfErrorKind.RequiredField, path: string, cursor: number }
   | { kind: UigfErrorKind.EmptySelection }
-  | { kind: UigfErrorKind.VacantAccount, business: AccountBusiness, uid: Account['uid'] }
->
+  | { kind: UigfErrorKind.VacantAccount, business: AccountBusiness, uid: Account['uid'] }>
 
 export function isUigfError (error: unknown): error is UigfError {
   return isAppError(error) && error.name === NamedUigfError

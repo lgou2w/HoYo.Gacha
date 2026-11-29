@@ -101,8 +101,8 @@ function updateAccountsQueryDataElementFields<U extends keyof Account> (
       let index: number
       if ((index = draft.findIndex(
         (el) => el.business === update.business
-          && el.uid === update.uid)
-      ) !== -1) {
+          && el.uid === update.uid,
+      )) !== -1) {
         for (const field of fields) {
           draft[index][field] = update[field]
         }
@@ -157,8 +157,8 @@ async function onDeleteAccountSuccess (data: Account) {
       let index: number
       if ((index = draft.findIndex(
         (el) => el.business === data.business
-          && el.uid === data.uid)
-      ) !== -1) {
+          && el.uid === data.uid,
+      )) !== -1) {
         draft.splice(index, 1)
       }
     }),

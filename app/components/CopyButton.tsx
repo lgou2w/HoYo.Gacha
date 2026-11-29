@@ -12,7 +12,8 @@ const useStyles = makeStyles({
   },
 })
 
-export interface CopyButtonProps extends Pick<ButtonProps,
+export interface CopyButtonProps extends Pick<
+  ButtonProps,
   'appearance' | 'shape' | 'size' | 'disabled' | 'disabledFocusable' | 'aria-label'
 > {
   className?: string

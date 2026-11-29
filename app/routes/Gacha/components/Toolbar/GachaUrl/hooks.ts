@@ -41,11 +41,11 @@ enum ObtainGachaUrlStatus {
   Unobtainable = 'Unobtainable',
 }
 
-type ObtainGachaUrlResult
-  = | { status: ObtainGachaUrlStatus.Ok, url: GachaUrl }
-    | { status: ObtainGachaUrlStatus.Expired }
-    | { status: ObtainGachaUrlStatus.Unavailable }
-    | { status: ObtainGachaUrlStatus.Unobtainable }
+type ObtainGachaUrlResult =
+  | { status: ObtainGachaUrlStatus.Ok, url: GachaUrl }
+  | { status: ObtainGachaUrlStatus.Expired }
+  | { status: ObtainGachaUrlStatus.Unavailable }
+  | { status: ObtainGachaUrlStatus.Unobtainable }
 
 /**
  * Obtains a valid gacha URL for the selected account.

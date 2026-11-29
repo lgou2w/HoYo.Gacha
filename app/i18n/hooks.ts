@@ -76,7 +76,7 @@ export function useI18n (options?: UseI18nOptions): UseI18n {
     }
 
     const scoped = (key: string, opts?: Parameters<TFunction>[1]) =>
-      (t as (key: string, options?: Parameters<TFunction>[1]) => string)(`${scope}.${key}`, opts)
+      (t as unknown as (key: string, options?: Parameters<TFunction>[1]) => string)(`${scope}.${key}`, opts)
 
     return Object.assign(scoped, t) as TFunction
   }, [t, scope])

@@ -37,8 +37,7 @@ export default function RecordsOrderSwitch () {
   const handleChange = useCallback<ChangeEventHandler<HTMLInputElement>>((evt) => {
     setOrder(evt.currentTarget.checked
       ? RecordsOrder.NewestFirst
-      : RecordsOrder.OldestFirst,
-    )
+      : RecordsOrder.OldestFirst)
   }, [setOrder])
 
   const isNewestFirst = order === RecordsOrder.NewestFirst

@@ -24,9 +24,9 @@ export const DefaultBannerOrders: GridItemId[] = [
   AggregatedCategory,
 ]
 
-export type GridItemDataset
-  = | BannerStats<AccountBusiness>
-    | AggregatedStats
+export type GridItemDataset =
+  | BannerStats<AccountBusiness>
+  | AggregatedStats
 
 interface GridItemDerivedBase {
   isBeginner: boolean

@@ -22,9 +22,9 @@ export enum DataFolderLocatorFactoryKind {
   Manual = 'Manual',
 }
 
-export type DataFolderLocatorFactory
-  = | { [DataFolderLocatorFactoryKind.UnityLog]: null }
-    | { [DataFolderLocatorFactoryKind.Manual]: { title: string } }
+export type DataFolderLocatorFactory =
+  | { [DataFolderLocatorFactoryKind.UnityLog]: null }
+  | { [DataFolderLocatorFactoryKind.Manual]: { title: string } }
 
 export interface LocateDataFolderArgs<T extends AccountBusiness> extends Record<string, unknown> {
   business: T
@@ -33,7 +33,7 @@ export interface LocateDataFolderArgs<T extends AccountBusiness> extends Record<
 }
 
 export type LocateDataFolder
-  = <T extends AccountBusiness> (args: LocateDataFolderArgs<T>) => Promise<DataFolder<T> | null>
+  = <T extends AccountBusiness>(args: LocateDataFolderArgs<T>) => Promise<DataFolder<T> | null>
 
 export interface GachaUrl<T extends AccountBusiness = AccountBusiness> {
   business: T
@@ -49,7 +49,7 @@ export interface FromWebcachesGachaUrlArgs<T extends AccountBusiness> extends Re
 }
 
 export type FromWebcachesGachaUrl
-  = <T extends AccountBusiness> (args: FromWebcachesGachaUrlArgs<T>) => Promise<GachaUrl<T> | null>
+  = <T extends AccountBusiness>(args: FromWebcachesGachaUrlArgs<T>) => Promise<GachaUrl<T> | null>
 
 export interface FromDirtyGachaUrlArgs<T extends AccountBusiness> extends Record<string, unknown> {
   business: T
@@ -58,7 +58,7 @@ export interface FromDirtyGachaUrlArgs<T extends AccountBusiness> extends Record
 }
 
 export type FromDirtyGachaUrl
-  = <T extends AccountBusiness> (args: FromDirtyGachaUrlArgs<T>) => Promise<GachaUrl<T> | null>
+  = <T extends AccountBusiness>(args: FromDirtyGachaUrlArgs<T>) => Promise<GachaUrl<T> | null>
 
 export interface ResolveImageArgs extends Record<string, unknown> {
   business: AccountBusiness
@@ -79,7 +79,7 @@ export interface AnalyzeRecordsArgs<T extends AccountBusiness> extends Record<st
 }
 
 export type AnalyzeRecords
-  = <T extends AccountBusiness> (args: AnalyzeRecordsArgs<T>) => Promise<GachaStats<T>>
+  = <T extends AccountBusiness>(args: AnalyzeRecordsArgs<T>) => Promise<GachaStats<T>>
 
 export enum SaveToDatabase {
   No = 'No',
@@ -101,13 +101,13 @@ export enum FetchRecordsEventKind {
   Finished = 'Finished',
 }
 
-export type FetchRecordsEvent
-  = | FetchRecordsEventKind.Sleeping
-    | { [FetchRecordsEventKind.Ready]: BannerCategory | null }
-    | { [FetchRecordsEventKind.Pagination]: number }
-    | { [FetchRecordsEventKind.Data]: number }
-    | { [FetchRecordsEventKind.Completed]: BannerCategory | null }
-    | FetchRecordsEventKind.Finished
+export type FetchRecordsEvent =
+  | FetchRecordsEventKind.Sleeping
+  | { [FetchRecordsEventKind.Ready]: BannerCategory | null }
+  | { [FetchRecordsEventKind.Pagination]: number }
+  | { [FetchRecordsEventKind.Data]: number }
+  | { [FetchRecordsEventKind.Completed]: BannerCategory | null }
+  | FetchRecordsEventKind.Finished
 
 export interface FetchRecordsOptions<T extends AccountBusiness> {
   business: T
@@ -124,7 +124,7 @@ export interface FetchRecordsArgs<T extends AccountBusiness> extends Record<stri
 }
 
 export type FetchRecords
-  = <T extends AccountBusiness> (args: FetchRecordsArgs<T>) => Promise<number>
+  = <T extends AccountBusiness>(args: FetchRecordsArgs<T>) => Promise<number>
 
 export interface ImportRecordsUigfPrepareArgs extends Record<string, unknown> {
   input: string

@@ -38,9 +38,9 @@ export function extractErrorMessage (error: unknown): string {
 export type AppErrorOfKind<
   E extends AppError<string, { kind: string } | null>,
   K extends string,
->
-  = & Omit<E, 'details'>
-    & { details: Extract<NonNullable<E['details']>, { kind: K }> }
+> =
+  & Omit<E, 'details'>
+  & { details: Extract<NonNullable<E['details']>, { kind: K }> }
 
 export function isAppErrorOfKind<
   E extends AppError<string, { kind: string } | null>,

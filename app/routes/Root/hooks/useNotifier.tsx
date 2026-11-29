@@ -26,14 +26,14 @@ export type IntentionNotifier = Record<
   ) => void
 >
 
-export type LoadableNotifyOptions
-  = & Omit<NotifyOptions, 'intent'>
-    & NotifyExtendedOptions
+export type LoadableNotifyOptions =
+  & Omit<NotifyOptions, 'intent'>
+  & NotifyExtendedOptions
 
-export type PromiseNotifyContentOptions
-  = | ({ title: ReactNode } & Omit<NotifyOptions, 'toastId' | 'intent'> & NotifyExtendedOptions)
-    | null
-    | undefined
+export type PromiseNotifyContentOptions =
+  | ({ title: ReactNode } & Omit<NotifyOptions, 'toastId' | 'intent'> & NotifyExtendedOptions)
+  | null
+  | undefined
 
 export interface PromiseNotifyContents<T, E = unknown> {
   loading: Omit<NonNullable<PromiseNotifyContentOptions>, 'timeout'>
@@ -44,7 +44,7 @@ export interface PromiseNotifyContents<T, E = unknown> {
 export interface UseNotifier extends IntentionNotifier {
   readonly toasterId: string
   loading (title: ReactNode, options?: LoadableNotifyOptions): void
-  promise<T, E = unknown> (
+  promise<T, E = unknown>(
     input: Promise<T> | (() => Promise<T>),
     contents: PromiseNotifyContents<T, E>
   ): Promise<T>

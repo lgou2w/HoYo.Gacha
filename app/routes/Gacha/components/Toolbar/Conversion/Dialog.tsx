@@ -152,8 +152,7 @@ function DialogFooterLeft () {
   }, [updateState])
 
   if ((mode === ConversionMode.ExportSelected || mode === ConversionMode.ExportCustomization)
-    && state.phase === ConversionPhase.Form
-  ) {
+    && state.phase === ConversionPhase.Form) {
     return (
       <DialogActions position="start">
         <Checkbox
