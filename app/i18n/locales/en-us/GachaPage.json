@@ -200,7 +200,10 @@
     }
   },
   "Clientarea": {
-    "GachaLastUpdated": "Latest update date of records: ",
+    "GachaLastUpdated": {
+      "Prefix": "Latest update date of records: ",
+      "None": "None"
+    },
     "BannerVisibilityMenu": {
       "Button": "Banner Visibility"
     },

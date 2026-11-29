@@ -200,7 +200,10 @@
     }
   },
   "Clientarea": {
-    "GachaLastUpdated": "最近$t(Common:{{keyof}}.Gacha.Name)记录更新日期：",
+    "GachaLastUpdated": {
+      "Prefix": "最近$t(Common:{{keyof}}.Gacha.Name)记录更新日期：",
+      "None": "暂无"
+    },
     "BannerVisibilityMenu": {
       "Button": "卡池可见性"
     },
