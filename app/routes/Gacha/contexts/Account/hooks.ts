@@ -1,7 +1,7 @@
 import { use } from 'react'
 import { useMutation, useSuspenseQueries } from '@tanstack/react-query'
 import { KeyofAccountBusiness } from '@/api/Account'
-import { accountsQueryOptions, createAccountMutationOptions, selectedAccountUidMutationOptions, selectedAccountUidQueryOptions, updateAccountDataFolderAndPropertiesMutation, updateAccountPropertiesMutation } from './query'
+import { accountsQueryOptions, createAccountMutationOptions, deleteAccountWholeMutationOptions, selectedAccountUidMutationOptions, selectedAccountUidQueryOptions, updateAccountDataFolderAndPropertiesMutation, updateAccountPropertiesMutation } from './query'
 import { AccountContext } from './types'
 
 export function useAccount () {
@@ -32,6 +32,10 @@ export function useUpdateAccountPropertiesMutation () {
 
 export function useUpdateAccountDataFolderAndPropertiesMutation () {
   return useMutation(updateAccountDataFolderAndPropertiesMutation())
+}
+
+export function useDeleteAccountWholeMutation () {
+  return useMutation(deleteAccountWholeMutationOptions())
 }
 
 export function useSelectedAccountUidMutation () {

@@ -181,6 +181,24 @@
       "Success_edit": "Successfully edited account: {{identity}}"
     }
   },
+  "DeleteAccount": {
+    "Dialog": {
+      "Title": "Confirm to delete account: $t(Common:{{keyof}}.Name)",
+      "Uid": "UID:",
+      "DisplayName": "DisplayName:",
+      "Whole": {
+        "Label": "Delete as a whole:",
+        "Information": "Warning! After enabling, this will delete this account and the data records."
+      },
+      "Confirm": {
+        "1": "Confirm that you want to completely delete all data of this account?",
+        "2": "Confirm again, please be aware of what you are doing. This operation is irreversible!",
+        "3": "Final confirmation required."
+      },
+      "Cancel": "Cancel",
+      "Submit": "Confirm"
+    }
+  },
   "Clientarea": {
     "GachaLastUpdated": "Latest update date of records: ",
     "BannerVisibilityMenu": {

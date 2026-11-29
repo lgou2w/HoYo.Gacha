@@ -1,4 +1,5 @@
 import { PropsWithChildren, useCallback, useMemo, useRef } from 'react'
+import { DeleteAccountDialogHandle } from '@/routes/Gacha/components/DeleteAccount/Dialog'
 import { UpsertAccountDialogHandle } from '@/routes/Gacha/components/UpsertAccount/Dialog'
 import { useAccount, useSelectedAccountUidMutation } from '@/routes/Gacha/contexts/Account/hooks'
 import { useBusiness } from '@/routes/Gacha/contexts/Business/hooks'
@@ -46,10 +47,16 @@ export default function AccountMenuProvider (props: PropsWithChildren) {
   )
 
   const upsertDialogRef = useRef<UpsertAccountDialogHandle>(null)
+  const deleteDialogRef = useRef<DeleteAccountDialogHandle>(null)
 
   const state = useMemo<AccountMenuContextValue>(
-    () => ({ mutation, menu, upsertDialogRef }),
-    [menu, mutation, upsertDialogRef],
+    () => ({
+      mutation,
+      menu,
+      upsertDialogRef,
+      deleteDialogRef,
+    }),
+    [menu, mutation, upsertDialogRef, deleteDialogRef],
   )
 
   return (
