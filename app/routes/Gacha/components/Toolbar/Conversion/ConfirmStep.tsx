@@ -175,6 +175,8 @@ const useTableItemRowStyles = makeStyles({
     width: '2rem',
     height: '2rem',
     aspectRatio: 1,
+    borderRadius: tokens.borderRadiusMedium,
+    boxShadow: tokens.shadow2,
   },
   uid: {
     fontFamily: tokens.fontFamilyMonospace,

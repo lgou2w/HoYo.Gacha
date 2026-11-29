@@ -107,8 +107,6 @@ const useContentStyles = makeStyles({
     flex: '1 1 0',
     overflowY: 'auto',
     minHeight: 0,
-    minWidth: 0,
-    boxSizing: 'border-box',
     width: `calc(50% - ${tokens.spacingHorizontalS} / 2)`,
     margin: `calc(-1 * ${tokens.spacingVerticalL})`,
     padding: tokens.spacingVerticalL,
