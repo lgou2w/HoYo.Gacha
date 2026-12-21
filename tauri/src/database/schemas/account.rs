@@ -1,5 +1,5 @@
-use rusqlite::types::{FromSql, FromSqlError, FromSqlResult, ToSqlOutput, ValueRef};
-use rusqlite::{Row, ToSql};
+use rusqlite::Row;
+use rusqlite::types::{Assign, FromSql, FromSqlError, FromSqlResult, ToSql, ValueRef};
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
 use crate::database::impl_questioner_with_handlers;
@@ -88,8 +88,8 @@ impl FromSql for AccountBusiness {
 }
 
 impl ToSql for AccountBusiness {
-  fn to_sql(&self) -> Result<ToSqlOutput<'_>, rusqlite::Error> {
-    Ok(ToSqlOutput::from(*self as u8))
+  fn to_sql(&self, a: Assign) -> Result<(), rusqlite::Error> {
+    a.assign_int(i64::from(*self as u8))
   }
 }
 

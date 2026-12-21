@@ -21,8 +21,7 @@ use windows::Win32::UI::Shell::{
   KF_FLAG_DEFAULT, SHGetKnownFolderPath, ShellLink,
 };
 use windows::Win32::UI::WindowsAndMessaging::{
-  FLASHW_ALL, FLASHW_TIMERNOFG, FLASHWINFO, FlashWindowEx, SWP_FRAMECHANGED, SWP_NOACTIVATE,
-  SWP_NOMOVE, SWP_NOSIZE, SWP_NOZORDER, SetWindowPos,
+  FLASHW_ALL, FLASHW_TIMERNOFG, FLASHWINFO, FlashWindowEx,
 };
 use windows::core::{BOOL, Error as WindowsError, GUID, Interface, PCWSTR, PWSTR};
 
@@ -44,33 +43,6 @@ pub fn on_tauri_setup(_app: &mut App, window: &WebviewWindow) -> Result<(), taur
   }
 
   Ok(())
-}
-
-/// Force Windows to re-evaluate the window's non-client area.
-///
-/// Called from `setup()` before any `set_size`, to work around a `tao`
-/// regression in Tauri 2.12.x where hidden windows keep a stale
-/// "window rect → client rect" offset, causing `set_size(N)` to land on a
-/// client area of `N + titlebar` on every launch. See the long comment at
-/// the call site in `bootstrap/tauri.rs` for the full story and links.
-///
-/// No-op on non-Windows platforms (not compiled there either).
-pub fn force_frame_recalculation(window: &WebviewWindow) {
-  let Ok(hwnd) = window.hwnd() else {
-    return;
-  };
-
-  unsafe {
-    let _ = SetWindowPos(
-      hwnd,
-      None,
-      0,
-      0,
-      0,
-      0,
-      SWP_FRAMECHANGED | SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE,
-    );
-  }
 }
 
 /// Attach the console of the parent process to the current process.

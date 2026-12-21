@@ -1,7 +1,6 @@
 use std::ops::{Deref, DerefMut};
 
-use rusqlite::ToSql;
-use rusqlite::types::{FromSql, FromSqlError, FromSqlResult, ToSqlOutput, ValueRef};
+use rusqlite::types::{Assign, FromSql, FromSqlError, FromSqlResult, ToSql, ValueRef};
 use serde::{Deserialize, Serialize};
 
 pub type JsonValue = serde_json::Value;
@@ -55,9 +54,9 @@ impl FromSql for Properties {
 }
 
 impl ToSql for Properties {
-  fn to_sql(&self) -> Result<ToSqlOutput<'_>, rusqlite::Error> {
+  fn to_sql(&self, a: Assign) -> Result<(), rusqlite::Error> {
     let s = serde_json::to_string(self)
       .map_err(|err| rusqlite::Error::ToSqlConversionFailure(err.into()))?;
-    Ok(ToSqlOutput::from(s))
+    a.assign_transient_text(s)
   }
 }

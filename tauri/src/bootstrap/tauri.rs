@@ -3,6 +3,7 @@ use std::error::Error as StdError;
 use std::sync::Arc;
 
 use tauri::webview::{ScrollBarStyle, WebviewWindowBuilder};
+use tauri::window::Color;
 use tauri::{
   App, Builder as TauriBuilder, Manager, WebviewUrl, Window, WindowEvent, generate_context,
   generate_handler,
@@ -143,87 +144,14 @@ fn setup(
   } else {
     ScrollBarStyle::Default
   })
+  // Required for Mica: DWM treats black as transparent and any other RGB as opaque.
+  // Since tao 0.38.0 (Tauri 2.13.1), the default white background is no longer covered by the WebView in time.
+  .background_color(Color::from([0, 0, 0, 0]))
   .visible(false) // Later shown when ready
   .center()
   .build()?;
 
   hg_ffi::on_tauri_setup(app, &window)?;
-
-  // ---------------------------------------------------------------------------
-  // Windows: force a frame recalculation BEFORE applying the saved geometry.
-  // ---------------------------------------------------------------------------
-  //
-  // ## Symptom
-  //
-  // On Windows, with `decorations(false)` + `transparent(true)` + `effects(Mica)`
-  // (or any similar combination that keeps a `WS_THICKFRAME`-like style), the
-  // main window's client area grows by roughly one title-bar height (~30px at
-  // 100% DPI, ~56px at 200% DPI) on EVERY launch when the window state is
-  // restored by `WindowState::intersects` / `update`.
-  //
-  // The saved value in `WindowState.json` is incremented by that delta each
-  // session, so the window drifts larger and larger:
-  //
-  //     Loaded:  height = 1067
-  //     update:  inner  = 1097 (already +30)
-  //     next:    height = 1097 → inner = 1127 (+30 again)
-  //
-  // ## Root cause
-  //
-  // `tao` (Tauri's winit fork) caches the "window rect → client rect" offset
-  // derived from the frame styles at creation time. When the window is
-  // created with `visible(false)`, `WM_NCCALCSIZE` is not (re)emitted with
-  // the final style, so the cached offset reflects the *initial* frame
-  // instead of the decorated/undecorated one. Later, `tao`'s `set_inner_size`
-  // compensates using that stale offset, and the error is written back into
-  // our persisted state via the `Resized` event handler.
-  //
-  // Verified against:
-  //   * Tauri 2.12.x  — the regression was introduced here.
-  //   * Tauri 2.11.6  — last known-good release.
-  //   * Tauri 2.12.4  — regression still present; this workaround is
-  //                     retained on top of it (see `Cargo.toml`).
-  //
-  // ## Fix
-  //
-  // Send `SetWindowPos` with `SWP_FRAMECHANGED` while the window is still
-  // hidden. Windows re-emits `WM_NCCALCSIZE`, `tao` updates its cached
-  // offset, and subsequent `set_size` calls land on the correct client area.
-  // The flags `SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE` keep
-  // the window untouched apart from the frame recalculation.
-  //
-  // This must run BEFORE the first `intersects()` / `update()` call, i.e.
-  // before any `set_size`, so that the corrected offset is in place by the
-  // time the saved geometry is applied.
-  //
-  // ## When to remove this
-  //
-  // Fixed upstream in tao 0.37.2:
-  //
-  //   * https://github.com/tauri-apps/tao/pull/1361
-  //     "fix(windows): keep hidden window client sizes consistent (fix #1359)"
-  //     Released as part of tao 0.37.2 (PR #1357):
-  //     https://github.com/tauri-apps/tao/pull/1357
-  //
-  // Once Tauri depends on tao >= 0.37.2, this workaround becomes a no-op and
-  // can be deleted together with `force_frame_recalculation`. Track:
-  //
-  //   * https://github.com/tauri-apps/tao/issues       — WM_NCCALCSIZE
-  //   * https://github.com/tauri-apps/tauri/issues     — "window grows on launch"
-  //   * https://github.com/tauri-apps/plugins-workspace/issues/2717
-  //     ("window-state plugin records bogus width/height values")
-  //
-  // Downstream fixes documenting the same root cause:
-  //
-  //   * https://github.com/readest/readest/pull/6546
-  //     "fix(windows): stop the main window from growing on every launch"
-  //
-  // SAFETY: `force_frame_recalculation` only touches the HWND of the current
-  // window, and only with flags that tell the OS to recompute the frame.
-  // It does not move, resize, reorder, or activate the window.
-  // ---------------------------------------------------------------------------
-  hg_ffi::force_frame_recalculation(&window);
-  //
 
   // Open devtools in debug or when specifying environment variable
   let devtools = cfg!(debug_assertions) || env::var(constants::ENV_DEVTOOLS).is_ok();
