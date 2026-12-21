@@ -235,6 +235,8 @@ function AnalysisHistory (props: AnalysisHistoryProps) {
                 rarity={rarity}
                 record={record}
                 noUpBadge={!hasUp}
+                tooltipPositioning="above-start"
+                tooltipDisableFocus
                 small
               />
             ))
@@ -245,6 +247,8 @@ function AnalysisHistory (props: AnalysisHistoryProps) {
                 rarity={rarity}
                 record={record}
                 noUpBadge={!hasUp}
+                tooltipPositioning="above-start"
+                tooltipDisableFocus
                 small
               />
             ))}

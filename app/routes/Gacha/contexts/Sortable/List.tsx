@@ -7,7 +7,7 @@ import { UseSortableInput, useSortable } from '@dnd-kit/react/sortable'
 
 export type SortableAxis = 'horizontal' | 'vertical' | 'both'
 
-export interface SortableListProps<T extends string> extends Omit<ComponentProps<'div'>, 'children'> {
+export interface SortableListProps<T extends string> extends Omit<ComponentProps<'div'>, 'children' | 'onDragStart'> {
   onReorder: (next: T[]) => void
   items: readonly T[]
   itemDisabled?: (id: T, index: number) => UseSortableInput['disabled']
@@ -18,6 +18,7 @@ export interface SortableListProps<T extends string> extends Omit<ComponentProps
   ) => ReactNode
   trailing?: ReactNode
   axis?: SortableAxis
+  onDragStart?: ComponentProps<typeof DragDropProvider>['onDragStart']
 }
 
 export default function SortableList<T extends string> (props: PropsWithoutRef<SortableListProps<T>>) {
@@ -28,6 +29,7 @@ export default function SortableList<T extends string> (props: PropsWithoutRef<S
     itemDisabled,
     trailing,
     axis = 'both',
+    onDragStart,
     ...rest
   } = props
 
@@ -39,7 +41,7 @@ export default function SortableList<T extends string> (props: PropsWithoutRef<S
   }, [items, onReorder])
 
   return (
-    <DragDropProvider onDragEnd={handleDragEnd}>
+    <DragDropProvider onDragStart={onDragStart} onDragEnd={handleDragEnd}>
       <div ref={container} {...rest}>
         {items.map((id, index) => (
           <SortableItem

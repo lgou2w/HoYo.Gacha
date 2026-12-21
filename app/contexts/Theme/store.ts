@@ -42,9 +42,10 @@ export function createThemeStore (key = THEME_DATA_KEY): ThemeStore {
 
       return {
         namespace: parsed.namespace,
-        colorScheme: parsed.colorScheme || fallback.colorScheme,
-        scale: parsed.scale || fallback.scale,
-        font: parsed.font || fallback.font,
+        colorScheme: parsed.colorScheme ?? fallback.colorScheme,
+        scale: parsed.scale ?? fallback.scale,
+        font: parsed.font ?? fallback.font,
+        fluentOverlay: parsed.fluentOverlay ?? fallback.fluentOverlay,
       }
     },
     async save (updated) {

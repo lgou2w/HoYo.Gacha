@@ -20,8 +20,8 @@ const useStyles = makeStyles({
     height: ItemHeight,
     paddingRight: tokens.spacingHorizontalS,
     borderRadius: tokens.borderRadiusMedium,
-    zIndex: 0,
     userSelect: 'none',
+    zIndex: 0,
     '::before,::after': {
       content: '""',
       position: 'absolute',
@@ -93,20 +93,18 @@ const useStyles = makeStyles({
   },
 })
 
-export interface RecordItemProps {
+export interface RowItemProps {
   category: BannerCategory
   rarity: Rarity
   record: StatsRecord
   prevRecord?: StatsRecord | null
 }
 
-const I18nScope = 'Clientarea.Analysis.Remastered.ColumnItem.Records'
-
-const RecordItem = memo(function RecordItem (props: RecordItemProps) {
+const RowItem = memo(function RowItem (props: RowItemProps) {
   const { category, rarity, record, prevRecord } = props
   const styles = useStyles()
 
-  const { t } = useI18n({ ns: KnownI18nNs.GachaPage, scope: I18nScope })
+  const { t } = useI18n({ ns: KnownI18nNs.GachaPage, scope: 'Clientarea.Analysis.Remastered.ColumnItem.Records' })
   const business = useBusiness()
 
   const buildTooltip = useStatsRecordTooltip()
@@ -176,34 +174,44 @@ const RecordItem = memo(function RecordItem (props: RecordItemProps) {
   )
 })
 
-export interface RecordItemNextPityProps {
+export interface RowItemNextPityProps {
   value: number
   progress: number
   endTime?: string | null
 }
 
-const RecordItemNextPity = memo(function RecordItemNextPity (props: RecordItemNextPityProps) {
+const RowItemNextPity = memo(function RowItemNextPity (props: RowItemNextPityProps) {
   const { value, progress, endTime } = props
   const styles = useStyles()
-
-  const { t, dayjs } = useI18n({ ns: KnownI18nNs.GachaPage, scope: I18nScope })
+  const { t, dayjs } = useI18n({ ns: KnownI18nNs.GachaPage, scope: 'Clientarea.Analysis.Remastered.ColumnItem' })
 
   return (
-    <div
-      className={mergeClasses(styles.root, styles.nextPity)}
-      title={endTime ? dayjs(endTime).format('LLLL') : undefined}
-      style={{ '--progress': `${progress}%` } as CSSProperties}
+    <Tooltip
+      content={{
+        className: styles.tooltip,
+        children: endTime
+          ? dayjs(endTime).format('LLLL')
+          : t('NoData'),
+      }}
+      positioning="above-start"
+      relationship="label"
+      withArrow
     >
-      <Image className={styles.icon} src={GachaImageNone} />
-      <Body1 className={styles.itemName}>
-        {t('NextPity')}
-      </Body1>
-      <div className={styles.labels}>
-        <Caption1 className={styles.label}>
-          {value}
-        </Caption1>
+      <div
+        className={mergeClasses(styles.root, styles.nextPity)}
+        style={{ '--progress': `${progress}%` } as CSSProperties}
+      >
+        <Image className={styles.icon} src={GachaImageNone} />
+        <Body1 className={styles.itemName}>
+          {t('Records.NextPity')}
+        </Body1>
+        <div className={styles.labels}>
+          <Caption1 className={styles.label}>
+            {value}
+          </Caption1>
+        </div>
       </div>
-    </div>
+    </Tooltip>
   )
 })
 
@@ -216,7 +224,7 @@ const useWrapperStyles = makeStyles({
   },
 })
 
-function RecordItemWrapper (props: PropsWithChildren<{ kind?: 'item' | 'regular' }>) {
+function RowItemWrapper (props: PropsWithChildren<{ kind?: 'item' | 'regular' }>) {
   const { kind = 'regular', children } = props
   const styles = useWrapperStyles()
   const className = kind === 'item'
@@ -232,8 +240,8 @@ function RecordItemWrapper (props: PropsWithChildren<{ kind?: 'item' | 'regular'
   )
 }
 
-export default RecordItem
+export default RowItem
 export {
-  RecordItemNextPity,
-  RecordItemWrapper,
+  RowItemNextPity,
+  RowItemWrapper,
 }

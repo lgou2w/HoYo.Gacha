@@ -46,6 +46,12 @@
       "Title": "界面字体",
       "Subtitle": "更改应用界面的字体。",
       "None": "无"
+    },
+    "FluentOverlay": {
+      "Title": "Fluent 覆盖式滚动条",
+      "Subtitle": "使用 Fluent UI 风格的覆盖式滚动条。需重启应用后生效。",
+      "Enabled": "已启用",
+      "Disabled": "已禁用"
     }
   },
   "About": {

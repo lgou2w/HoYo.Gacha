@@ -46,6 +46,12 @@
       "Title": "Interface Font",
       "Subtitle": "Change the font of the interface in the application.",
       "None": "None"
+    },
+    "FluentOverlay": {
+      "Title": "Fluent overlay scrollbars",
+      "Subtitle": "Use Fluent UI style overlay scrollbars. Takes effect after restarting the application.",
+      "Enabled": "Enabled",
+      "Disabled": "Disabled"
     }
   },
   "About": {

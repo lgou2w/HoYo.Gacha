@@ -8,8 +8,8 @@ import BannerCategoryName from '@/routes/Gacha/components/Banner/CategoryName'
 import BannerDragIcon from '@/routes/Gacha/components/Banner/DragIcon'
 import GachaTicket from '@/routes/Gacha/components/Ticket'
 import { useBusiness } from '@/routes/Gacha/contexts/Business/hooks'
-import ColumnItemLabels from './Labels'
-import ColumnItemRecords from './Records'
+import ColumnItemLabels from './ColumnItemLabels'
+import ColumnItemRecords from './ColumnItemRecords'
 import { deriveColumnItem } from './types'
 
 const useStyles = makeStyles({

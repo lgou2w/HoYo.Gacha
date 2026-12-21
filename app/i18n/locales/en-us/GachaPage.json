@@ -211,10 +211,11 @@
       "Tooltip": "Drag to reorder"
     },
     "Personalization": {
-      "Button": "Personalization",
       "Analysis": {
-        "ClassicSwitcher": "Use the Classic version",
-        "VersionLabelSwitcher": "Show version label"
+        "Classic": "Classic Version",
+        "VersionLabel": "Version Label",
+        "RowRecords": "Row Layout",
+        "GridRecords": "Grid Layout"
       }
     },
     "Overview": {

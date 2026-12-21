@@ -13,19 +13,24 @@ const useStyles = makeStyles({
     flexDirection: 'column',
     flex: '1 0 auto',
     rowGap: tokens.spacingVerticalL,
-    margin: `calc(-1 * ${tokens.spacingVerticalS})`,
   },
   columns: {
     display: 'flex',
     flexDirection: 'row',
     height: '100%',
     overflow: 'auto hidden',
-    gap: tokens.spacingVerticalL,
-    padding: tokens.spacingVerticalS,
+    padding: `${tokens.spacingVerticalXS} 0`,
   },
   columnWrapper: {
     flex: 1,
     minWidth: '15rem',
+    margin: `0 ${tokens.spacingHorizontalS}`,
+    ':first-child': {
+      marginLeft: tokens.spacingHorizontalXS,
+    },
+    ':last-child': {
+      marginRight: tokens.spacingHorizontalXS,
+    },
   },
 })
 
@@ -52,7 +57,7 @@ export default function AnalysisColumns () {
     )
   }, [stats?.banners, styles.columnWrapper])
 
-  const handleWheel = useHorizontalWheelScroll({
+  const { handleWheel, cancel: cancelScroll } = useHorizontalWheelScroll({
     ease: 0.15,
     step: 1.2,
     shouldHandle: shouldPreventHorizontalScroll,
@@ -63,6 +68,7 @@ export default function AnalysisColumns () {
       <SortableList
         className={styles.columns}
         onWheel={handleWheel}
+        onDragStart={cancelScroll}
         onReorder={banners.reorder}
         items={visibleBanners}
         itemContent={itemContent}
@@ -74,14 +80,35 @@ export default function AnalysisColumns () {
 
 // Wheel controls horizontal scrolling
 function shouldPreventHorizontalScroll (evt: WheelEvent | React.WheelEvent) {
-  let el: EventTarget | ParentNode | null = evt.target
+  const currentTarget = evt.currentTarget as HTMLElement
+  let el: Element | null = evt.target instanceof Element ? evt.target : null
 
-  while (el && el instanceof HTMLElement && el !== evt.currentTarget) {
-    if (el.style.overflowY === 'auto' || el.style.overflowY === 'scroll') {
+  // Walk up the DOM: any nested vertical scroll container owns the wheel (the
+  // Virtuoso scroller sets `overflow-y: auto` inline), everything else inside
+  // the columns area is ours to scroll sideways.
+  //
+  // `parentElement` + `Element` instead of `parentNode` + `HTMLElement`
+  // deliberately keeps going through non-HTML nodes: icons are `<svg>`, and
+  // bailing out there silently disabled horizontal scrolling over them.
+  while (el && el !== currentTarget) {
+    if (el instanceof HTMLElement && isVerticalScrollContainer(el)) {
       return false
     }
-    el = el.parentNode
+    el = el.parentElement
   }
 
-  return true
+  return el === currentTarget
+}
+
+function isVerticalScrollContainer (el: HTMLElement) {
+  const inline = el.style.overflowY
+  if (inline) {
+    // `overflow-y` is set inline by the Virtuoso scroller, and by anything that
+    // opted into wheel scrolling on purpose. Trust it over the cascade.
+    return inline === 'auto' || inline === 'scroll'
+  }
+
+  // Fallback for containers that only get `overflow-y` from a stylesheet.
+  const computed = getComputedStyle(el).overflowY
+  return computed === 'auto' || computed === 'scroll'
 }

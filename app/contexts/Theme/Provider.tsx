@@ -49,6 +49,7 @@ function useTheme (initial: ThemeData, themeStore: ThemeStore): UseTheme {
       updated.namespace !== undefined && (draft.namespace = updated.namespace)
       updated.scale !== undefined && (draft.scale = updated.scale)
       updated.font !== undefined && (draft.font = updated.font)
+      updated.fluentOverlay !== undefined && (draft.fluentOverlay = updated.fluentOverlay)
     })
 
     try {

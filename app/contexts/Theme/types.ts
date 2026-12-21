@@ -65,6 +65,7 @@ export interface ThemeData {
   colorScheme: ColorScheme | null
   scale: ScaleLevel
   font: string | null
+  fluentOverlay: boolean
 }
 
 export const DefaultThemeData = {
@@ -72,6 +73,7 @@ export const DefaultThemeData = {
   colorScheme: null,
   scale: 16,
   font: null,
+  fluentOverlay: true,
 } as const satisfies ThemeData
 
 // Utilites

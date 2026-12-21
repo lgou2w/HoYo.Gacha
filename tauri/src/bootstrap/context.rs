@@ -1,6 +1,7 @@
 use std::process;
 use std::sync::Arc;
 
+use serde::Deserialize;
 use tauri::Theme;
 use tracing::{error, info};
 
@@ -19,6 +20,19 @@ pub struct Context {
   pub database: Arc<Database>,
   window_state: WindowState, // Because it's Arc
 }
+
+#[derive(Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ThemeData {
+  // pub namespace: Option<String>,
+  pub color_scheme: Option<Theme>,
+  // pub scale: Option<u32>,
+  // pub font: Option<String>,
+  pub fluent_overlay: Option<bool>,
+}
+
+// See: app/contexts/Theme/store.ts
+const KEY_THEME_DATA: &str = "HG_THEME_DATA";
 
 impl Context {
   #[tracing::instrument]
@@ -60,26 +74,11 @@ impl Context {
     process::exit(exit_code)
   }
 
-  /// Loads the color scheme from the database and returns an `Option<Theme>`. If the color scheme is not set, it returns `None`.
+  /// Loads the theme data from the database and returns an `Option<ThemeData>`.
   #[tracing::instrument(skip_all)]
-  pub async fn load_color_scheme(&self) -> Option<Theme> {
+  pub async fn load_theme_data(&self) -> Option<ThemeData> {
     use crate::database::schemas::{KValue, KValueQuestioner};
-    use serde::Deserialize;
 
-    // See: app/contexts/store.ts
-    const KEY_THEME_DATA: &str = "HG_THEME_DATA";
-
-    #[derive(Debug, Deserialize)]
-    #[serde(rename_all = "camelCase")]
-    #[allow(unused)]
-    struct ThemeData {
-      namespace: String,
-      color_scheme: Option<Theme>,
-      scale: Option<u32>,
-      font: Option<String>,
-    }
-
-    let mut color_scheme: Option<Theme> = None;
     if let Some(KValue { val, .. }) = self
       .database
       .interact(|conn| conn.find_kvalue(KEY_THEME_DATA.into()))
@@ -91,7 +90,7 @@ impl Context {
       match serde_json::from_str::<ThemeData>(&val) {
         Ok(theme_data) => {
           info!(message = "Loaded theme data from database", ?theme_data);
-          color_scheme = theme_data.color_scheme;
+          return Some(theme_data);
         }
         Err(err) => {
           // Delete corrupted data
@@ -104,7 +103,7 @@ impl Context {
       }
     }
 
-    color_scheme
+    None
   }
 
   /// Loads the window state from the file and returns a tuple containing a boolean indicating whether the state was loaded successfully and the `WindowState` instance.

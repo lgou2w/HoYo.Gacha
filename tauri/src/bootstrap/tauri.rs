@@ -2,14 +2,14 @@ use std::env;
 use std::error::Error as StdError;
 use std::sync::Arc;
 
-use tauri::webview::WebviewWindowBuilder;
+use tauri::webview::{ScrollBarStyle, WebviewWindowBuilder};
 use tauri::{
-  App, Builder as TauriBuilder, Manager, Theme, WebviewUrl, Window, WindowEvent, generate_context,
+  App, Builder as TauriBuilder, Manager, WebviewUrl, Window, WindowEvent, generate_context,
   generate_handler,
 };
 use tracing::{debug, error, info};
 
-use crate::bootstrap::context::Context;
+use crate::bootstrap::context::{Context, ThemeData};
 use crate::bootstrap::window_state::WindowState;
 use crate::constants;
 
@@ -32,8 +32,8 @@ pub async fn run(context: Context) -> ! {
   // Wrap the context in an Arc for shared ownership
   let context = Arc::new(context);
 
-  // Load color scheme
-  let color_scheme = context.load_color_scheme().await;
+  // Load theme data
+  let theme_data = context.load_theme_data().await.unwrap_or_default();
 
   // Build and run the Tauri application
   let exit_code = {
@@ -43,7 +43,7 @@ pub async fn run(context: Context) -> ! {
     let app = TauriBuilder::default()
       .plugin(tauri_plugin_clipboard_manager::init())
       .plugin(tauri_plugin_shell::init())
-      .setup(move|app| setup(app, context_cloned, color_scheme))
+      .setup(move|app| setup(app, context_cloned, theme_data))
       .on_window_event(on_window_event)
       .invoke_handler(generate_handler![
         // App
@@ -110,7 +110,7 @@ pub async fn run(context: Context) -> ! {
 fn setup(
   app: &mut App,
   context: Arc<Context>,
-  color_scheme: Option<Theme>,
+  theme_data: ThemeData,
 ) -> Result<(), Box<dyn StdError + 'static>> {
   debug!("Setting up Tauri application...");
 
@@ -136,7 +136,13 @@ fn setup(
   .resizable(MAIN_WINDOW_RESIZABLE)
   .decorations(MAIN_WINDOW_DECORATIONS)
   .transparent(!MAIN_WINDOW_DECORATIONS)
-  .theme(color_scheme)
+  .theme(theme_data.color_scheme)
+  // HACK: FluentOverlay is enabled by default
+  .scroll_bar_style(if matches!(theme_data.fluent_overlay, None | Some(true)) {
+    ScrollBarStyle::FluentOverlay
+  } else {
+    ScrollBarStyle::Default
+  })
   .visible(false) // Later shown when ready
   .center()
   .build()?;

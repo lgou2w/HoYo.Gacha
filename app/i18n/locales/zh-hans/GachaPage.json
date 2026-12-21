@@ -211,10 +211,11 @@
       "Tooltip": "拖动以重新排序"
     },
     "Personalization": {
-      "Button": "个性化设置",
       "Analysis": {
-        "ClassicSwitcher": "使用经典版",
-        "VersionLabelSwitcher": "显示版本标签"
+        "Classic": "经典版",
+        "VersionLabel": "版本标签",
+        "RowRecords": "列表",
+        "GridRecords": "网格"
       }
     },
     "Overview": {

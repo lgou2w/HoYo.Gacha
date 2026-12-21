@@ -1,4 +1,4 @@
-import { WheelEventHandler, useCallback, useEffect, useRef } from 'react'
+import { WheelEventHandler, useCallback, useRef } from 'react'
 
 export interface UseHorizontalWheelScrollOptions {
   /**
@@ -18,6 +18,20 @@ export interface UseHorizontalWheelScrollOptions {
   shouldHandle?: (evt: WheelEvent | React.WheelEvent) => boolean
 }
 
+export interface UseHorizontalWheelScrollReturn {
+  /** Attach to the scroll container via `onWheel`. */
+  handleWheel: WheelEventHandler
+  /**
+   * Cancel any in-flight rAF loop and drop the pending target.
+   *
+   * Call this when another writer takes over `scrollLeft` — most notably on
+   * drag start, where dnd-kit's auto-scroll (or your own) starts writing
+   * `scrollLeft` directly. Leaving the loop running would make the animation
+   * fight that writer and produce visible back-and-forth jitter.
+   */
+  cancel(): void
+}
+
 /**
  * Horizontal wheel scrolling with a rAF easing loop.
  *
@@ -26,11 +40,13 @@ export interface UseHorizontalWheelScrollOptions {
  * - Vertical wheel (`deltaY`) is mapped to horizontal scroll; `deltaX` is
  *   forwarded as-is (trackpad two-finger swipe).
  *
- * Returns a `WheelEventHandler` to attach via `onWheel`.
+ * Returns `{ handleWheel, cancel }`. Attach `handleWheel` via `onWheel`, and
+ * call `cancel()` whenever an external writer (drag auto-scroll, scrollbar
+ * drag, programmatic scroll) takes over `scrollLeft`.
  */
 export default function useHorizontalWheelScroll (
   options: UseHorizontalWheelScrollOptions = {},
-): WheelEventHandler {
+): UseHorizontalWheelScrollReturn {
   const {
     ease = 0.22,
     step = 1.5,
@@ -41,14 +57,14 @@ export default function useHorizontalWheelScroll (
   const rafRef = useRef(0)
   const targetRef = useRef(0)
 
-  // Cancel any pending frame when the component unmounts.
-  useEffect(() => () => {
+  const cancel = useCallback(() => {
     if (rafRef.current) {
       cancelAnimationFrame(rafRef.current)
+      rafRef.current = 0
     }
   }, [])
 
-  return useCallback<WheelEventHandler>((evt) => {
+  const handleWheel = useCallback<WheelEventHandler>((evt) => {
     if (shouldHandle && !shouldHandle(evt)) {
       return
     }
@@ -84,4 +100,9 @@ export default function useHorizontalWheelScroll (
 
     rafRef.current = requestAnimationFrame(frame)
   }, [ease, step, epsilon, shouldHandle])
+
+  return {
+    handleWheel,
+    cancel,
+  }
 }

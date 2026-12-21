@@ -31,6 +31,9 @@ const useStyles = makeStyles({
   tooltip: {
     whiteSpace: 'pre-wrap',
   },
+  tooltipDisableFocus: {
+    pointerEvents: 'none',
+  },
   keyofGenshinImpact: {},
   keyofHonkaiStarRail: {
     borderTopRightRadius: tokens.borderRadiusXLarge,
@@ -109,9 +112,10 @@ export interface GachaImageItemProps extends Omit<ComponentProps<'div'>, 'childr
   noUpBadge?: boolean
   noPityBadge?: boolean
   tooltipPositioning?: TooltipProps['positioning']
+  tooltipDisableFocus?: boolean
 }
 
-export default memo(function GachaImageItem (props: GachaImageItemProps) {
+const GachaImageItem = memo(function GachaImageItem (props: GachaImageItemProps) {
   const {
     className,
     keyof,
@@ -131,6 +135,7 @@ export default memo(function GachaImageItem (props: GachaImageItemProps) {
     noUpBadge,
     noPityBadge,
     tooltipPositioning,
+    tooltipDisableFocus,
     ...rest
   } = props
 
@@ -150,7 +155,10 @@ export default memo(function GachaImageItem (props: GachaImageItemProps) {
   return (
     <Tooltip
       content={{
-        className: styles.tooltip,
+        className: mergeClasses(
+          styles.tooltip,
+          tooltipDisableFocus && styles.tooltipDisableFocus,
+        ),
         children: tooltip,
       }}
       positioning={tooltipPositioning}
@@ -199,3 +207,5 @@ export default memo(function GachaImageItem (props: GachaImageItemProps) {
     </Tooltip>
   )
 })
+
+export default GachaImageItem

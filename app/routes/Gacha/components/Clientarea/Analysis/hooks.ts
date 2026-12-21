@@ -138,3 +138,72 @@ export function useVersionLabelMutation () {
 }
 
 // #endregion
+
+// #region: Use Grid Records
+
+const UseGridRecordsQueryKey = ['Analysis.UseGridRecords'] as const
+type UseGridRecordsQueryKey = typeof UseGridRecordsQueryKey
+
+const KeyUseGridRecords = 'HG_ANALYSIS_USE_GRID_RECORDS'
+
+function useGridRecordsQueryOptions () {
+  return queryOptions<
+    boolean,
+    Error,
+    boolean,
+    UseGridRecordsQueryKey
+  >({
+    staleTime: Infinity,
+    queryKey: UseGridRecordsQueryKey,
+    queryFn: function useGridRecordsQueryFn () {
+      const flag = localStorage.getItem(KeyUseGridRecords)
+
+      // Disabled by default; therefore, it is only enabled when set to `true`.
+      return flag === 'true'
+    },
+  })
+}
+
+export function useGridRecordsSuspenseQuery () {
+  return useSuspenseQuery(useGridRecordsQueryOptions())
+}
+
+function useGridRecordsMutationOptions () {
+  return mutationOptions<
+    boolean,
+    Error,
+    boolean,
+    { previous: boolean | undefined }
+  >({
+    mutationKey: [...UseGridRecordsQueryKey, 'Update'],
+    async mutationFn (newVal) {
+      localStorage.setItem(KeyUseGridRecords, String(newVal))
+      return newVal
+    },
+    async onMutate (newVal) {
+      await queryClient.cancelQueries({ queryKey: UseGridRecordsQueryKey })
+      const previous = queryClient.getQueryData<boolean>(UseGridRecordsQueryKey)
+      queryClient.setQueryData<boolean>(UseGridRecordsQueryKey, newVal)
+      return { previous }
+    },
+    onError (_error, _variables, onMutateResult) {
+      if (onMutateResult?.previous !== undefined) {
+        queryClient.setQueryData<boolean>(
+          UseGridRecordsQueryKey,
+          onMutateResult.previous,
+        )
+      }
+    },
+    onSettled () {
+      return queryClient.invalidateQueries({
+        queryKey: UseGridRecordsQueryKey,
+      })
+    },
+  })
+}
+
+export function useGridRecordsMutation () {
+  return useMutation(useGridRecordsMutationOptions())
+}
+
+// #endregion

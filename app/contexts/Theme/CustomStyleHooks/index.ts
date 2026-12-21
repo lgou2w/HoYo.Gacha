@@ -31,6 +31,12 @@ import useToastContainerStyles from './useToastContainerStyles'
 import useToastFooterStyles from './useToastFooterStyles'
 import useToastStyles from './useToastStyles'
 import useToastTitleStyles from './useToastTitleStyles'
+import useToggleButtonStyles from './useToggleButtonStyles'
+import useToolbarButtonStyles from './useToolbarButtonStyles'
+import useToolbarDividerStyles from './useToolbarDividerStyles'
+import useToolbarRadioButtonStyles from './useToolbarRadioButtonStyles'
+import useToolbarStyles from './useToolbarStyles'
+import useToolbarToggleButtonStyles from './useToolbarToggleButtonStyles'
 import useTooltipStyles from './useTooltipStyles'
 
 // Customizing a theme
@@ -144,5 +150,11 @@ export const CustomStyleHooks: FluentProviderCustomStyleHooks = {
   useToastFooterStyles_unstable: useToastFooterStyles as CustomStyleHook,
   useToastStyles_unstable: useToastStyles as CustomStyleHook,
   useToastTitleStyles_unstable: useToastTitleStyles as CustomStyleHook,
+  useToggleButtonStyles_unstable: useToggleButtonStyles as CustomStyleHook,
+  useToolbarButtonStyles_unstable: useToolbarButtonStyles as CustomStyleHook,
+  useToolbarDividerStyles_unstable: useToolbarDividerStyles as CustomStyleHook,
+  useToolbarRadioButtonStyles_unstable: useToolbarRadioButtonStyles as CustomStyleHook,
+  useToolbarStyles_unstable: useToolbarStyles as CustomStyleHook,
+  useToolbarToggleButtonStyles_unstable: useToolbarToggleButtonStyles as CustomStyleHook,
   useTooltipStyles_unstable: useTooltipStyles as CustomStyleHook,
 }
