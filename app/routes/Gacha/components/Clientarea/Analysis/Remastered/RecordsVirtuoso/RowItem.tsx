@@ -90,6 +90,13 @@ const useStyles = makeStyles({
   },
   tooltip: {
     whiteSpace: 'pre-wrap',
+    // `position: fixed` tooltips are laid out against the viewport, so the
+    // browser resolves the wheel against the document instead of the Virtuoso
+    // scroller: with the pointer resting on a visible tooltip the grid could no
+    // longer be scrolled at all. Tooltips here are read-only, therefore they are
+    // transparent to hit-testing and every pointer/wheel event reaches the item
+    // (and thus the scroller) underneath.
+    pointerEvents: 'none',
   },
 })
 
