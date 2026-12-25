@@ -1,3 +1,4 @@
 minimumReleaseAge: 10080
+verifyDepsBeforeRun: false
 allowBuilds:
   unrs-resolver: true
