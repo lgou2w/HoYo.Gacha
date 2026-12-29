@@ -7,6 +7,7 @@ export const LanguageDetectorModuleLocalStorageKey = 'HG_LANGUAGE'
 export const LanguageDetectorModule: LanguageDetectorAsyncModule = {
   type: 'languageDetector',
   async: true,
+  callbackApi: false,
   async detect (): Promise<string | readonly string[] | undefined> {
     const dirty = localStorage.getItem(LanguageDetectorModuleLocalStorageKey)
 
