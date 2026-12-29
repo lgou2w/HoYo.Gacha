@@ -1,8 +1,10 @@
 import { useCallback, useMemo } from 'react'
 import { Dropdown, DropdownProps, Image, MessageBar, MessageBarBody, Option, Table, TableBody, TableCell, TableCellLayout, TableHeader, TableHeaderCell, TableRow, TableSelectionCell, makeStyles, tokens, typographyStyles } from '@fluentui/react-components'
+import { useQuery } from '@tanstack/react-query'
 import { Account, AccountBusiness, KeyofAccountBusiness, KnownAccountProperties } from '@/api/Account'
+import MetadataCommands from '@/api/Metadata'
 import BusinessImages from '@/assets/images/BusinessImages'
-import { KnownI18nNs, KnownLanguages, SupportedLanguages, useI18n } from '@/i18n'
+import { KnownI18nNs, useI18n } from '@/i18n'
 import { useConversion } from './hooks'
 import { ConversionMode } from './types'
 
@@ -51,7 +53,7 @@ const I18nScope = 'Toolbar.Conversion.Dialog'
 
 export default function ConfirmStep () {
   const styles = useStyles()
-  const { mode, state, updateState } = useConversion()
+  const { business, mode, state, updateState } = useConversion()
   const { t } = useI18n({ ns: KnownI18nNs.GachaPage, scope: I18nScope })
   const isImport = mode === ConversionMode.Import
 
@@ -113,6 +115,17 @@ export default function ConfirmStep () {
     })
   }, [allRowsSelected, updateState])
 
+  const avilableLocalesQuery = useQuery({
+    enabled: !isImport,
+    staleTime: 60 * 1000, // 60 s
+    queryKey: ['Conversion', 'Export', 'AvilableLocales', AccountBusiness[business]],
+    queryFn: async function avilableLocalesQueryFn () {
+      const locales = await MetadataCommands.locales({ business })
+      locales?.sort((a, b) => a.localeCompare(b))
+      return locales
+    },
+  })
+
   if (items.length === 0) {
     return (
       <div className={styles.root}>
@@ -158,7 +171,11 @@ export default function ConfirmStep () {
           </TableHeader>
           <TableBody>
             {items.map((item) => (
-              <TableItemRow key={item.id} item={item} />
+              <TableItemRow
+                key={item.id}
+                item={item}
+                locales={avilableLocalesQuery.data}
+              />
             ))}
           </TableBody>
         </Table>
@@ -202,10 +219,11 @@ const useTableItemRowStyles = makeStyles({
 
 interface TableItemRowProps {
   item: TableItem
+  locales: string[] | null | undefined
 }
 
 function TableItemRow (props: TableItemRowProps) {
-  const { item: { keyof, uid, displayName, lang, count, lastTime } } = props
+  const { item: { keyof, uid, displayName, lang, count, lastTime }, locales } = props
   const styles = useTableItemRowStyles()
   const { mode, state, updateState } = useConversion()
   const { dayjs } = useI18n({ ns: KnownI18nNs.GachaPage })
@@ -282,9 +300,9 @@ function TableItemRow (props: TableItemRowProps) {
               onOptionSelect={handleLangSelect(keyof, uid)}
               positioning="below-end"
             >
-              {SupportedLanguages.map((language) => (
-                <Option key={language} value={KnownLanguages[language].constants.gacha}>
-                  {KnownLanguages[language].constants.gacha}
+              {locales?.map((locale) => (
+                <Option key={locale} value={locale}>
+                  {locale}
                 </Option>
               ))}
             </Dropdown>

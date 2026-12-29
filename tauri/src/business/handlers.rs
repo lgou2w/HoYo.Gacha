@@ -1,5 +1,6 @@
 use std::collections::HashMap;
 use std::path::PathBuf;
+use std::sync::Arc;
 use std::time::Instant;
 
 use hg_gamebiz::Uid;
@@ -26,6 +27,55 @@ use crate::database::schemas::{
 };
 use crate::database::{DatabaseError, TauriDatabaseState};
 use crate::error::{AppError, BoxDynDetailedError, DetailedError};
+
+#[allow(clippy::result_unit_err)]
+#[tauri::command]
+pub async fn business_metadata_hash(state: TauriMetadataState<'_>) -> Result<Arc<str>, ()> {
+  Ok(state.hash().await)
+}
+
+#[allow(clippy::result_unit_err)]
+#[tauri::command]
+pub async fn business_metadata_locales(
+  state: TauriMetadataState<'_>,
+  business: AccountBusiness,
+) -> Result<Option<Vec<String>>, ()> {
+  let metadata = { &*state.read().await };
+  match metadata.locales(business.into()) {
+    None => Ok(None),
+    Some(locales) => {
+      let ret = locales.map(|locale| locale.lang().to_owned()).collect();
+      Ok(Some(ret))
+    }
+  }
+}
+
+#[allow(clippy::result_unit_err)]
+#[tauri::command]
+pub async fn business_metadata_items(
+  state: TauriMetadataState<'_>,
+  business: AccountBusiness,
+  category: String,
+) -> Result<Option<Vec<u32>>, ()> {
+  let metadata = { &*state.read().await };
+  match metadata.locales(business.into()) {
+    None => Ok(None),
+    Some(mut locales) => {
+      if let Some(first) = locales.next() {
+        let items = first
+          .items()
+          .values()
+          .filter(|item| item.category == category)
+          .map(|item| item.item_id)
+          .collect();
+
+        Ok(Some(items))
+      } else {
+        Ok(None)
+      }
+    }
+  }
+}
 
 #[tauri::command]
 pub async fn business_validate_uid(business: AccountBusiness, uid: u32) -> Option<&'static str> {
