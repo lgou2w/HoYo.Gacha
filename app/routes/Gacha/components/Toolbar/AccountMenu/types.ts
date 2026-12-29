@@ -1,5 +1,6 @@
 import { ComponentType, RefObject, createContext } from 'react'
 import { MenuListProps } from '@fluentui/react-components'
+import { ChooseAvatarDialogHandle } from '@/routes/Gacha/components/ChooseAvatar/Dialog'
 import { DeleteAccountDialogHandle } from '@/routes/Gacha/components/DeleteAccount/Dialog'
 import { UpsertAccountDialogHandle } from '@/routes/Gacha/components/UpsertAccount/Dialog'
 import { useSelectedAccountUidMutation } from '@/routes/Gacha/contexts/Account/hooks'
@@ -38,6 +39,7 @@ export interface AccountMenuContextValue {
   /** Imperative refs to dialogs. */
   readonly upsertDialogRef: RefObject<UpsertAccountDialogHandle | null>
   readonly deleteDialogRef: RefObject<DeleteAccountDialogHandle | null>
+  readonly chooseAvatarDialogRef: RefObject<ChooseAvatarDialogHandle | null>
 }
 
 export const AccountMenuContext = createContext<AccountMenuContextValue | null>(null)

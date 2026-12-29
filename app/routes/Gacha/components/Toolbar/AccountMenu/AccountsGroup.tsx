@@ -100,7 +100,7 @@ interface AccountsMoreMenuProps {
 function AccountsMoreMenu (props: AccountsMoreMenuProps) {
   const { accounts, account } = props
   const { t } = useI18n({ ns: KnownI18nNs.GachaPage })
-  const { upsertDialogRef, deleteDialogRef } = useAccountMenu()
+  const { upsertDialogRef, deleteDialogRef, chooseAvatarDialogRef } = useAccountMenu()
 
   const handleClick = useCallback<MouseEventHandler>((evt) => {
     const operation = evt.currentTarget.getAttribute('data-operation') as MoreItemOperation | undefined
@@ -122,9 +122,10 @@ function AccountsMoreMenu (props: AccountsMoreMenuProps) {
         deleteDialogRef.current?.open(bind)
         break
       case MoreItemOperation.ChooseAvatar:
+        chooseAvatarDialogRef.current?.open(bind)
         break
     }
-  }, [accounts, deleteDialogRef, upsertDialogRef])
+  }, [accounts, chooseAvatarDialogRef, deleteDialogRef, upsertDialogRef])
 
   return (
     <MenuList>
