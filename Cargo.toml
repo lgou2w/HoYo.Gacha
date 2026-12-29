@@ -47,7 +47,7 @@ tauri-plugin-clipboard-manager = { version = "2.5.0", default-features = false }
 tauri-plugin-shell = { version = "2.6.0", default-features = false }
 tempfile = { version = "3.27.0", default-features = false }
 time = { version = "0.3.55", default-features = false, features = ["std"] }
-tokio = { version = "1.55.0", default-features = false }
+tokio = { version = "1.55.1", default-features = false }
 tracing = { version = "0.1.45", default-features = false, features = ["std"] }
 tracing-appender = { version = "0.2.6", default-features = false }
 tracing-subscriber = { version = "0.3.24", default-features = false }
