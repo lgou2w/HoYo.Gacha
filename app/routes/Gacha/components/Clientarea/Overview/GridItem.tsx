@@ -151,9 +151,9 @@ export default memo(function OverviewGridItem (props: OverviewGridItemProps) {
           <StatLabel
             label={t('Average', { context: d.rarityContext })}
             value={d.average}
-            tooltip={d.average > 0 && t('AverageTooltip', {
+            tooltip={d.average > 0 && t(d.isPermanentOde || d.isEventOde ? 'OdeAverageTooltip' : 'AverageTooltip', {
               context: d.rarityContext,
-              formula: `${d.usedPitySum} / ${d.sum} ≈ ${d.average}`,
+              formula: d.averageFormula,
             })}
             suffix={d.isBanner && <StatLabelTicket keyof={business.keyof} category={d.category} />}
             numeric

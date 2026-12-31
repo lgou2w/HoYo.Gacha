@@ -44,7 +44,7 @@ interface GridItemDerivedBase {
   rarityContext: Rarity
   total: number
   sum: number
-  usedPitySum: number
+  averageFormula: string
   average: number
   percentage: number
   nextPity: UsedPity
@@ -94,20 +94,19 @@ export function deriveGridItem (
   const rarityContext = (isPermanentOde ? Rarity.Purple : Rarity.Golden)
 
   const total = dataset.total
-  const sum = (isPermanentOde ? purple : golden).sum
-  const usedPitySum = (isPermanentOde ? purple : golden).usedPitySum
-  const nextPity = (isPermanentOde ? purple : golden).nextPity
+  const rarity = isPermanentOde ? purple : golden
+  const { sum, usedPitySum, nextPity, percentage } = rarity
 
-  let average: number
+  let average = rarity.average
+  let numerator = String(usedPitySum)
   if (isPermanentOde || isEventOde) {
-    average = (isPermanentOde ? purple.average : golden.average) * 160
-    // Round to 2 decimal places
-    average = Math.round((average + Number.EPSILON) * 100) / 100
-  } else {
-    average = golden.average
+    const costPerPull = 160
+    // Convert the total first, since the average pull count is already rounded.
+    average = sum > 0 ? Math.round(usedPitySum * costPerPull * 100 / sum) / 100 : 0
+    numerator = `${usedPitySum} × ${costPerPull}`
   }
+  const averageFormula = average > 0 ? `${numerator} / ${sum} ≈ ${average}` : ''
 
-  const percentage = (isPermanentOde ? purple : golden).percentage
   const up = hasUp ? golden.up : null
   const showcase: StatsRecord | null
     = isPermanentOde
@@ -128,7 +127,7 @@ export function deriveGridItem (
     rarityContext,
     total,
     sum,
-    usedPitySum,
+    averageFormula,
     average,
     percentage,
     nextPity,
