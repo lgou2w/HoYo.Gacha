@@ -235,6 +235,8 @@
         "Average_purple": "Average rate per purple: ",
         "AverageTooltip_golden": "Average pulls per gold:\n{{formula}}",
         "AverageTooltip_purple": "Average pulls per purple:\n{{formula}}",
+        "OdeAverageTooltip_golden": "Average cost per gold:\n{{formula}}",
+        "OdeAverageTooltip_purple": "Average cost per purple:\n{{formula}}",
         "Percentage_golden": "Gold share: ",
         "Percentage_purple": "Purple share: ",
         "PercentageTooltip_golden": "Gold pulled, share of total pulls:\n{{formula}}",

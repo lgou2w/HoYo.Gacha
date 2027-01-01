@@ -112,6 +112,7 @@ describe('deriveGridItem — banner', () => {
     expect(d.rarityContext).toBe(Rarity.Golden)
     expect(d.sum).toBe(2)
     expect(d.average).toBe(75)
+    expect(d.averageFormula).toBe('150 / 2 ≈ 75')
     expect(d.percentage).toBe(2)
   })
 
@@ -120,7 +121,24 @@ describe('deriveGridItem — banner', () => {
     expect(d.rarityContext).toBe(Rarity.Purple)
     expect(d.sum).toBe(10)
     expect(d.average).toBe(1600) // 10 * 160
+    expect(d.averageFormula).toBe('100 × 160 / 10 ≈ 1600')
     expect(d.percentage).toBe(10)
+  })
+
+  it('converts EventOde pulls to cost before rounding the average', () => {
+    const dataset = bannerFixture({ category: BannerCategory.EventOde })
+    dataset.rarity[Rarity.Golden] = goldenStats({ usedPitySum: 10, sum: 3, average: 3.33 })
+    const d = deriveGridItem(dataset, dayjsFactory)
+    expect(d.average).toBe(533.33)
+    expect(d.averageFormula).toBe('10 × 160 / 3 ≈ 533.33')
+  })
+
+  it('keeps the average at zero before the first Ode hit', () => {
+    const dataset = bannerFixture({ category: BannerCategory.PermanentOde })
+    dataset.rarity[Rarity.Purple] = purpleStats({ usedPitySum: 0, sum: 0, average: 0 })
+    const d = deriveGridItem(dataset, dayjsFactory)
+    expect(d.average).toBe(0)
+    expect(d.averageFormula).toBe('')
   })
 
   it('picks the latest golden record as showcase', () => {

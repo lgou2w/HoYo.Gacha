@@ -231,6 +231,8 @@
         "Average_purple": "平均每紫：",
         "AverageTooltip_golden": "平均每金花费抽数：\n{{formula}}",
         "AverageTooltip_purple": "平均每紫花费抽数：\n{{formula}}",
+        "OdeAverageTooltip_golden": "平均每金花费：\n{{formula}}",
+        "OdeAverageTooltip_purple": "平均每紫花费：\n{{formula}}",
         "Percentage_golden": "出金占比：",
         "Percentage_purple": "出紫占比：",
         "PercentageTooltip_golden": "已出金占总抽数的比例：\n{{formula}}",
