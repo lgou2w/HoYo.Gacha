@@ -144,5 +144,5 @@ function stringifyFetchEvent (
     throw new Error('unreachable')
   }
 
-  return t(`Fetch.Event.${subkey}`, options)
+  return t(`Fetch.Event.${subkey}`, options ?? {})
 }

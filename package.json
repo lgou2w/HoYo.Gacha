@@ -24,6 +24,7 @@
     "app:clean": "rimraf dist",
     "app:dev": "cross-env NODE_ENV=development vite",
     "app:build": "cross-env NODE_ENV=production tsc && vite build",
+    "app:type-check": "tsc --project tsconfig.app.json --noEmit",
     "app:lint": "eslint --max-warnings 0 --report-unused-disable-directives .",
     "app:test": "vitest run --mode=test --passWithNoTests --reporter=tree",
     "tauri:clean": "cargo clean",
