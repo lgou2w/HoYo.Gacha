@@ -87,44 +87,9 @@ impl DataFolderLocator for UnityLogDataFolderLocator {
   ) -> Result<DataFolder, DataFolderLocateError> {
     info!("Locating the data folder form Unity log...");
 
-    // Only Genshin Impact and Miliastra Wonderland use output_log.txt
-    const LOG_OUTPUT: &str = "output_log.txt";
-    const LOG_PLAYER: &str = "Player.log";
-    let log_filename = if matches!(
-      business,
-      AccountBusiness::GenshinImpact | AccountBusiness::MiliastraWonderland
-    ) {
-      LOG_OUTPUT
-    } else {
-      LOG_PLAYER
-    };
-
-    // Only Official servers and the following games use miHoYo company folder
-    const COMPANY_MIHOYO: &str = "miHoYo";
-    const COMPANY_COGNOSPHERE: &str = "Cognosphere";
-    let company_dir = if uid.gamebiz().is_official()
-      || matches!(
-        business,
-        AccountBusiness::GenshinImpact
-          | AccountBusiness::MiliastraWonderland
-          | AccountBusiness::ZenlessZoneZero
-      ) {
-      constants::LOCALLOW_DATA_DIR.join(COMPANY_MIHOYO)
-    } else {
-      constants::LOCALLOW_DATA_DIR.join(COMPANY_COGNOSPHERE)
-    };
-
-    // APPDATA/LocalLow/${company_dir}/${game_dir}
-    let company_game_dir =
-      if uid.gamebiz().is_oversea() && business == AccountBusiness::ZenlessZoneZero {
-        // See: https://github.com/lgou2w/HoYo.Gacha/pull/90
-        // Thanks @lim1202
-        company_dir.join(uid.gamebiz().bin_name()) // -> ZenlessZoneZero
-      } else {
-        company_dir.join(uid.gamebiz().display_name()) // Full name of the game
-      };
-
-    let log_file = company_game_dir.join(log_filename);
+    // See: https://github.com/lgou2w/HoYo.Gacha/issues/188
+    let unity_log_file_name = uid.gamebiz().unity_log_file_name();
+    let log_file = constants::LOCALLOW_DATA_DIR.join(unity_log_file_name);
     if !log_file.is_file() {
       warn!(message = "Unity log file not found", ?log_file);
       return Err(UnityLogNotFound { path: log_file }.build());

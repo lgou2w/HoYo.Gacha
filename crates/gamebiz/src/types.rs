@@ -7,51 +7,57 @@ macro_rules! str_consts {
 
 // Strings constants. (sort by alphabet)
 str_consts! {
-  CN_GF01            : "cn_gf01",
-  CN_QD01            : "cn_qd01",
-  HK4E               : "hk4e",
-  HK4E_CN            : "hk4e_cn",
-  HK4E_CN_BIN        : "YuanShen",
-  HK4E_CN_DATA       : "YuanShen_Data",
-  HK4E_CN_NAME       : "原神",
-  HK4E_GLOBAL        : "hk4e_global",
-  HK4E_GLOBAL_BIN    : "GenshinImpact",
-  HK4E_GLOBAL_DATA   : "GenshinImpact_Data",
-  HK4E_GLOBAL_NAME   : "Genshin Impact",
-  HKRPG              : "hkrpg",
-  HKRPG_CN           : "hkrpg_cn",
-  HKRPG_CN_BIN       : "StarRail",
-  HKRPG_CN_DATA      : "StarRail_Data",
-  HKRPG_CN_NAME      : "崩坏：星穹铁道",
-  HKRPG_GLOBAL       : "hkrpg_global",
-  HKRPG_GLOBAL_BIN   : HKRPG_CN_BIN,
-  HKRPG_GLOBAL_DATA  : HKRPG_CN_DATA,
-  HKRPG_GLOBAL_NAME  : "Honkai: Star Rail",
-  NAP                : "nap",
-  NAP_CN             : "nap_cn",
-  NAP_CN_BIN         : "ZenlessZoneZero",
-  NAP_CN_DATA        : "ZenlessZoneZero_Data",
-  NAP_CN_NAME        : "绝区零",
-  NAP_GLOBAL         : "nap_global",
-  NAP_GLOBAL_BIN     : NAP_CN_BIN,
-  NAP_GLOBAL_DATA    : NAP_CN_DATA,
-  NAP_GLOBAL_NAME    : "Zenless Zone Zero",
-  OFFICIAL           : "official",
-  OS_ASIA            : "os_asia",
-  OS_CHT             : "os_cht",
-  OS_EURO            : "os_euro",
-  OS_USA             : "os_usa",
-  OVERSEA            : "oversea",
-  PROD_GF_CN         : "prod_gf_cn",
-  PROD_GF_JP         : "prod_gf_jp",
-  PROD_GF_EU         : "prod_gf_eu",
-  PROD_GF_SG         : "prod_gf_sg",
-  PROD_GF_US         : "prod_gf_us",
-  PROD_OFFICIAL_ASIA : "prod_official_asia",
-  PROD_OFFICIAL_CHT  : "prod_official_cht",
-  PROD_OFFICIAL_EUR  : "prod_official_eur",
-  PROD_OFFICIAL_USA  : "prod_official_usa",
-  PROD_QD_CN         : "prod_qd_cn",
+  CN_GF01                : "cn_gf01",
+  CN_QD01                : "cn_qd01",
+  HK4E                   : "hk4e",
+  HK4E_CN                : "hk4e_cn",
+  HK4E_CN_BIN            : "YuanShen",
+  HK4E_CN_DATA           : "YuanShen_Data",
+  HK4E_CN_NAME           : "原神",
+  HK4E_CN_UNITY_LOG      : "miHoYo/原神/output_log.txt",
+  HK4E_GLOBAL            : "hk4e_global",
+  HK4E_GLOBAL_BIN        : "GenshinImpact",
+  HK4E_GLOBAL_DATA       : "GenshinImpact_Data",
+  HK4E_GLOBAL_NAME       : "Genshin Impact",
+  HK4E_GLOBAL_UNITY_LOG  : "miHoYo/Genshin Impact/output_log.txt",
+  HKRPG                  : "hkrpg",
+  HKRPG_CN               : "hkrpg_cn",
+  HKRPG_CN_BIN           : "StarRail",
+  HKRPG_CN_DATA          : "StarRail_Data",
+  HKRPG_CN_NAME          : "崩坏：星穹铁道",
+  HKRPG_CN_UNITY_LOG     : "miHoYo/崩坏：星穹铁道/Player.log",
+  HKRPG_GLOBAL           : "hkrpg_global",
+  HKRPG_GLOBAL_BIN       : HKRPG_CN_BIN,
+  HKRPG_GLOBAL_DATA      : HKRPG_CN_DATA,
+  HKRPG_GLOBAL_NAME      : "Honkai: Star Rail",
+  HKRPG_GLOBAL_UNITY_LOG : "Cognosphere/Star Rail/Player.log",
+  NAP                    : "nap",
+  NAP_CN                 : "nap_cn",
+  NAP_CN_BIN             : "ZenlessZoneZero",
+  NAP_CN_DATA            : "ZenlessZoneZero_Data",
+  NAP_CN_NAME            : "绝区零",
+  NAP_CN_UNITY_LOG       : "miHoYo/绝区零/Player.log",
+  NAP_GLOBAL             : "nap_global",
+  NAP_GLOBAL_BIN         : NAP_CN_BIN,
+  NAP_GLOBAL_DATA        : NAP_CN_DATA,
+  NAP_GLOBAL_NAME        : "Zenless Zone Zero",
+  NAP_GLOBAL_UNITY_LOG   : "miHoYo/ZenlessZoneZero/Player.log", // See: https://github.com/lgou2w/HoYo.Gacha/pull/90, Thanks @lim1202
+  OFFICIAL               : "official",
+  OS_ASIA                : "os_asia",
+  OS_CHT                 : "os_cht",
+  OS_EURO                : "os_euro",
+  OS_USA                 : "os_usa",
+  OVERSEA                : "oversea",
+  PROD_GF_CN             : "prod_gf_cn",
+  PROD_GF_JP             : "prod_gf_jp",
+  PROD_GF_EU             : "prod_gf_eu",
+  PROD_GF_SG             : "prod_gf_sg",
+  PROD_GF_US             : "prod_gf_us",
+  PROD_OFFICIAL_ASIA     : "prod_official_asia",
+  PROD_OFFICIAL_CHT      : "prod_official_cht",
+  PROD_OFFICIAL_EUR      : "prod_official_eur",
+  PROD_OFFICIAL_USA      : "prod_official_usa",
+  PROD_QD_CN             : "prod_qd_cn",
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -212,6 +218,19 @@ impl GameServer {
       (Game::Hkrpg, Server::Oversea) => HKRPG_GLOBAL_DATA,
       (Game::Nap, Server::Official) => NAP_CN_DATA,
       (Game::Nap, Server::Oversea) => NAP_GLOBAL_DATA,
+    }
+  }
+
+  /// Returns the Unity log file path relative to the LocalLow data directory
+  /// for this `GameServer`, e.g. `"miHoYo/原神/output_log.txt"`.
+  pub const fn unity_log_file_name(&self) -> &'static str {
+    match (self.game, self.server) {
+      (Game::Hk4e, Server::Official) => HK4E_CN_UNITY_LOG,
+      (Game::Hk4e, Server::Oversea) => HK4E_GLOBAL_UNITY_LOG,
+      (Game::Hkrpg, Server::Official) => HKRPG_CN_UNITY_LOG,
+      (Game::Hkrpg, Server::Oversea) => HKRPG_GLOBAL_UNITY_LOG,
+      (Game::Nap, Server::Official) => NAP_CN_UNITY_LOG,
+      (Game::Nap, Server::Oversea) => NAP_GLOBAL_UNITY_LOG,
     }
   }
 
@@ -381,6 +400,11 @@ impl Gamebiz {
   #[inline]
   pub const fn data_folder_name(&self) -> &'static str {
     self.inner.data_folder_name()
+  }
+
+  #[inline]
+  pub const fn unity_log_file_name(&self) -> &'static str {
+    self.inner.unity_log_file_name()
   }
 
   /// Resolves a `Gamebiz` instance based on the provided `codename` and `region`.
